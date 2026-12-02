@@ -1,6 +1,128 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WortStudio B1 — 1500</title><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIRA · Noir &amp; Gold · Экзамен B1</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c0b0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png"><style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#080b13;--panel:#0e141d;--line:#252c37;--muted:#a1a8b3;--accent:#e39279;--blue:#77a9ff}body{margin:0;background:var(--bg);color:#e9edf4;font:15px system-ui,-apple-system,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:238px;background:linear-gradient(145deg,#172231,#0c131d 35%);border-right:1px solid var(--line);padding:24px 14px;overflow:auto}.brand{font-size:25px;font-weight:650;margin:0 10px 30px}.brand span{color:var(--accent)}aside small{display:block;margin:24px 12px 10px;color:var(--muted)}aside button{display:block;width:100%;text-align:left;margin:5px 0;border:0;background:transparent;padding:14px 16px}aside button:hover{background:#202936}aside button.active{background:var(--accent);color:#11141a}main{margin-left:238px;padding:35px clamp(20px,5vw,95px);max-width:1800px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}h1{font-size:clamp(25px,3vw,39px);color:var(--accent);margin:0 0 12px;letter-spacing:-1px}h2{font-weight:600}small,.muted{color:var(--muted)}.subtitle{font-size:19px;color:var(--muted);margin:0 0 18px}.level{background:#e8cf71;color:#171717;border-radius:20px;padding:4px 10px;font-weight:700;font-size:12px}.meta{display:flex;gap:12px;align-items:center;color:var(--muted)}button,input,select{font:inherit;color:inherit;background:#1e2530;border:1px solid #2a323e;border-radius:24px;padding:11px 16px}button{cursor:pointer}button:hover{filter:brightness(1.2)}button.primary{background:var(--accent);color:#101219;border-color:transparent;font-weight:600}.topactions,.actions,#filters{display:flex;gap:10px;flex-wrap:wrap}#filters{margin:24px 0 16px}#search{width:350px;max-width:100%}#panel{margin:0 0 22px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:24px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:720px;text-align:left}th{background:#1b222d;color:var(--muted);font-size:12px;font-weight:500;padding:14px 22px}td{padding:18px 22px;border-top:1px solid var(--line)}td:first-child{width:25%}td:nth-child(2){width:34%}tr:hover td{background:#252c36}.translation{color:#b0b7c2}.tag{display:inline-block;background:#352b2e;color:#edaa96;border-radius:20px;padding:4px 10px;font-size:12px}.rowactions{white-space:nowrap}.rowactions button,.audio{background:none;border:0;color:#e6a18d;padding:5px}.rowactions .favorite{color:var(--blue)}.audio{font-size:13px}#study,#add{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:35px;max-width:800px;margin:auto}#study{text-align:center}#word{font-size:38px;font-weight:650;margin:25px 0}#options button{display:block;width:100%;margin:9px 0;text-align:left}#feedback{min-height:24px}.good{color:#70d5a0}.bad{color:#ff9292}progress{width:100%;height:7px;accent-color:var(--accent)}.stats{margin:22px 0;color:var(--muted);font-size:13px}dialog{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:24px;padding:28px;width:min(480px,90vw)}dialog::backdrop{background:#0009}hr{border:0;border-top:1px solid var(--line)}.empty{padding:24px}#add input{width:100%}button:disabled{opacity:.55;cursor:default}@media(max-width:850px){aside{position:static;width:auto;padding:12px}aside .brand{margin:4px 8px}aside small{display:none}#nav{display:flex;overflow:auto;gap:4px}aside button{width:auto;white-space:nowrap;padding:9px 12px}main{margin:0;padding:20px 14px}td,th{padding:12px}#study{padding:20px}}
-</style></head><body><aside><div class="brand"><span>◈</span> WortStudio</div><small>НЕМЕЦКИЙ ЯЗЫК · B1</small><nav id="nav"></nav><small>МОЙ СЛОВАРЬ</small><button onclick="selectList('fav')">☆ Избранное</button><button onclick="selectList('wrong')">↻ Повторить ошибки</button><button onclick="selectList('all')">▤ Все слова</button></aside><main><header><div><h1>Немецкие слова B1</h1><p class="subtitle">Словарь для подготовки к B1 · включая базовую лексику A1–A2</p><div class="meta"><span class="level">B1</span><span id="count"></span></div></div><div class="topactions"><button class="primary" onclick="go('Карточки')">◇ Режим изучения</button><button onclick="go('Тест')">▣ Начать викторину</button></div></header><div id="filters"><input id="search" placeholder="⌕ Поиск слов…"><select id="part"><option value="all">Все части речи</option><option>Verb</option><option>Nomen</option><option>Adjektiv</option><option>Ausdruck</option></select><select id="filter"><option value="all">Все слова</option><option value="fav">Избранное</option><option value="wrong">Ошибки</option><option value="new">Не выучено</option></select></div><section id="panel"></section><div class="stats"><div id="stats"></div><progress id="progress"></progress><p>Прогресс хранится в браузере. Озвучивание зависит от голосов устройства.</p></div></main><dialog id="detail"><form method="dialog" style="text-align:right"><button aria-label="Закрыть">✕</button></form><div id="detailBody"></div></dialog><script>function go(m){mode=m;reset()}function selectList(f){$('filter').value=f;$('part').value='all';$('search').value='';go('Словарь')}
+
+body{padding-bottom:env(safe-area-inset-bottom)} #installHelp{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:16px} @media(max-width:600px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0}.tablewrap thead{display:none}.tablewrap tr{padding:10px 14px;border-bottom:1px solid var(--line)}.tablewrap td{padding:6px 0;border:0}.tablewrap td:first-child,.tablewrap td:nth-child(2){width:100%}.rowactions{white-space:normal}input,select{font-size:16px}#word{overflow-wrap:anywhere}#study{padding:16px}#nav{padding-bottom:8px}main{padding-top:16px}}
+
+.example-pair{margin:18px 0;text-align:left;padding:12px 16px;background:#182332;border-radius:12px}
+.example-pair p{margin:6px 0}.example-pair .translation{color:var(--muted)}
+#quizStatus{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
+.quiz-filter{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 14px}
+.quiz-filter label{font-weight:600}.quiz-filter select{max-width:100%}
+.grammar-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
+.grammar-card{padding:12px;background:#182332;border-radius:12px}
+.quiz-options{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.quiz-options button:disabled{opacity:.8}.quiz-options button.good{border-color:#60b688}
+.quiz-options button.bad{border-color:#de827f}#filters>*{min-width:0;max-width:100%}
+/* Palette for FIRA Noir & Gold. The layout and study modes are unchanged. */
+:root {
+  --bg:#0c0b0a;
+  --panel:#181511;
+  --line:#423626;
+  --muted:#c3b8a7;
+  --accent:#e5be75;
+  --blue:#e5be75;
+  --ink:#f6efe2;
+  --soft:#221e18;
+  --rim:#6d5836;
+  --gold-fill:linear-gradient(125deg,#f1d594 0%,#dbb26a 58%,#c59b54 100%);
+}
+body {
+  color:var(--ink);
+  background:radial-gradient(ellipse 850px 560px at 76% 0%,#211910 0%,transparent 73%),var(--bg);
+  min-height:100vh;
+}
+aside {
+  background:linear-gradient(155deg,#211a11 0%,#12100d 40%,#100f0e 100%);
+  border-color:var(--line);
+}
+.brand {
+  color:#f2d698;
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:.16em;
+}
+.brand span {
+  display:inline-grid;place-items:center;
+  width:34px;height:34px;margin-right:5px;
+  border:1px solid var(--rim);border-radius:9px;
+  color:#f2d698;background:#251d12;
+  font:20px system-ui,sans-serif;
+}
+h1 {
+  color:#f2d698;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:600;letter-spacing:-.022em;
+}
+.level,.tag {
+  background:#302519;color:#efca89;
+  border:1px solid #705733;
+}
+#filters {border-top:1px solid var(--line);padding-top:16px}
+button,input,select {
+  background:#252018;border-color:#625039;color:var(--ink);
+}
+input::placeholder {color:#bfb19f;opacity:1}
+select option {background:#221c14;color:var(--ink)}
+button:not(:disabled):hover {filter:none;background:#34281b;border-color:#ad8952}
+aside button:not(:disabled):hover {background:#2d2317}
+button.primary,aside button.active {
+  color:#191208;background:var(--gold-fill);border:1px solid #edd195;
+  box-shadow:0 2px 9px #0005;
+}
+button.primary:not(:disabled):hover,aside button.active:hover {
+  background:linear-gradient(125deg,#ffe3a4,#e8c383);color:#191208;
+}
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline:2px solid #f2d698;outline-offset:3px;
+}
+#study,#add,.tablewrap,dialog {
+  background:linear-gradient(160deg,#1e1912,var(--panel) 65%);
+  border-color:var(--line);
+  box-shadow:0 16px 44px #0003;
+}
+#word {color:#f8e6bf}
+th {background:#262018;color:#e5c488;letter-spacing:.06em}
+tr:hover td {background:#211a13}
+.translation {color:#ddd1bf}
+.rowactions button,.audio,.rowactions .favorite {color:#ecc781}
+.example-pair,.grammar-card {
+  background:#282015;border:1px solid #4f3b24;
+}
+.example-pair {border-left:3px solid #bf9957}
+.example-pair .translation {color:#ddd1bf}
+#quizClock {color:#f0ca82;font-variant-numeric:tabular-nums}
+button:disabled {filter:none}
+.good {color:#9ddbb2}
+.bad {color:#f3a39b}
+.quiz-options button.good {background:#193027;border-color:#72bb93;color:#b6e9c8;opacity:1}
+.quiz-options button.bad {background:#34211e;border-color:#c77e71;color:#ffc1b7;opacity:1}
+progress::-webkit-progress-bar {background:#2e261b;border-radius:20px}
+progress::-webkit-progress-value {background:var(--gold-fill);border-radius:20px}
+progress::-moz-progress-bar {background:var(--gold-fill);border-radius:20px}
+@media(max-width:850px){aside{border-right:none;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){h1{line-height:1.15}.subtitle{font-size:16px}#filters{padding-top:12px}}
+
+
+.b1-module{border:1px solid var(--line);border-radius:24px;padding:clamp(15px,3vw,32px);background:var(--panel)}
+.b1-kicker{font-weight:700;letter-spacing:.12em;color:var(--accent);font-size:.75rem}
+.b1-module h2{margin:.4em 0}.b1-module h2+p,#b1Count{color:var(--muted)}
+.b1-controls{display:flex;flex-wrap:wrap;gap:8px}.b1-controls>*{max-width:100%;min-width:0}
+#b1Search{width:330px}.b1-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}
+.b1-card{background:linear-gradient(145deg,#242019,#1a1611);border:1px solid var(--line);border-radius:16px;padding:14px 16px;overflow-wrap:anywhere}
+.b1-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.b1-head h3{min-width:0;color:#f8e6bf;margin:.25em 0;font-size:1.12rem}
+.b1-head button{padding:6px 10px}.b1-translation{color:#eee3d3;margin:.6em 0}.b1-translation .tag{margin-left:4px}
+.b1-hint{margin:.35em 0 0;line-height:1.48;color:#dfd2c0}#b1Pages{justify-content:center;align-items:center;margin-top:16px}
+main:has(.b1-module) #filters{display:none} main:has(.b1-module) header{margin-bottom:18px}
+
+.exam-module .b1-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#examSearch{width:330px}#examCount,.exam-method{color:var(--muted)}.exam-method{font-size:.83rem}
+.exam-card h3{color:#f8e6bf;margin:.75rem 0 .25rem}.exam-example{margin:12px 0 0}
+.exam-example button{margin-top:7px;padding:6px 12px;font-size:.84rem}
+.exam-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.exam-observed{color:#efca89;font-size:.8rem}
+</style></head><body><aside><div class="brand"><span>◈</span> FIRA</div><small>НЕМЕЦКИЙ ЯЗЫК · A1–B1</small><nav id="nav"></nav><small>МОЙ СЛОВАРЬ</small><button onclick="selectList('fav')">☆ Избранное</button><button onclick="selectList('wrong')">↻ Повторить ошибки</button><button onclick="selectList('all')">▤ Все слова</button></aside><main><header><div><h1>FIRA · Noir &amp; Gold</h1><p class="subtitle">Немецкий A1–B1 · 1500 слов и разговорная практика</p><div class="meta"><span class="level">A1–B1</span><span id="count"></span></div></div><div class="topactions"><button class="primary" onclick="go('Карточки')">◇ Режим изучения</button><button onclick="go('Тест')">▣ Начать викторину</button></div></header><div class="actions"><button id="installApp">Установить приложение</button><button id="exportProgress">Экспорт прогресса</button><button id="importProgress">Импорт прогресса</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><div id="installHelp" hidden></div><div id="filters"><input id="search" placeholder="⌕ Поиск слов…"><select id="part"><option value="all">Все части речи</option><option>Verb</option><option>Nomen</option><option>Adjektiv</option><option>Adverb</option><option>Ausdruck</option></select><select id="filter"><option value="all">Все слова</option><option value="fav">Избранное</option><option value="wrong">Ошибки</option><option value="new">Не выучено</option></select>
+<select id="wordLevel" aria-label="Уровень немецкого"><option value="all">Все уровни (все слова)</option><option>A1</option><option>A2</option><option>B1</option></select>
+<select id="wordOrder" aria-label="Порядок слов"><option value="alpha">По алфавиту</option><option value="random">Вразброс</option></select>
+<select id="quizTime" aria-label="Время викторины"><option value="0">Викторина: без таймера</option><option value="30">Викторина: 30 секунд</option><option value="60">Викторина: 1 минута</option><option value="180">Викторина: 3 минуты</option><option value="300">Викторина: 5 минут</option></select>
+</div><section id="panel"></section><div class="stats"><div id="stats"></div><progress id="progress"></progress><p>Прогресс хранится в браузере. Озвучивание зависит от голосов устройства.</p></div></main><dialog id="detail"><form method="dialog" style="text-align:right"><button aria-label="Закрыть">✕</button></form><div id="detailBody"></div></dialog><script>function go(m){mode=m;reset()}function selectList(f){$('filter').value=f;$('part').value='all';$('wordLevel').value='all';$('search').value='';go('Словарь')}
 
 const raw=`ablehnen|отклонять;отказываться|Verb|Er lehnt das Angebot ab.
 die Voraussetzung|условие;предпосылка|Nomen|Deutschkenntnisse sind eine wichtige Voraussetzung.
@@ -1502,4 +1624,361 @@ dazwischen|между этим|Adverb|
 demnach|следовательно|Adverb|
 dennoch|тем не менее|Adverb|
 deshalb|поэтому|Adverb|`;
-const base=raw.split('\n').map((s,i)=>{let [de,ru,type,ex]=s.split('|');return {id:'b'+i,de:de.trim(),ru,type,ex}});let state;try{state=JSON.parse(localStorage.getItem('wortstudio1'))||{}}catch(e){state={}};state={known:[],fav:[],wrong:[],custom:[],...state};let words=[...base,...state.custom],mode='Словарь',index=0,reveal=false,answered=false,choices=[];const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem('wortstudio1',JSON.stringify(state))}catch(e){}}function toggle(k,id){state[k]=state[k].includes(id)?state[k].filter(x=>x!==id):[...state[k],id];save()}function pool(){let q=$('search').value.toLowerCase(),f=$('filter').value;return words.filter(w=>( $('part').value==='all'||w.type===$('part').value)&&(w.de+' '+w.ru).toLowerCase().includes(q)&&(f==='all'||(f==='new'?!state.known.includes(w.id):state[f].includes(w.id)))).sort((a,b)=>a.de.replace(/^(der|die|das) /,'').localeCompare(b.de.replace(/^(der|die|das) /,''),'de'))}function speak(w){if(!window.speechSynthesis){alert('Озвучивание недоступно');return}let u=new SpeechSynthesisUtterance(w.de);u.lang='de-DE';speechSynthesis.cancel();speechSynthesis.speak(u)}function reset(){index=0;reveal=false;answered=false;choices=[];render()}function next(){index++;reveal=false;answered=false;choices=[];render()}function render(){let p=pool();$('count').textContent=words.length+' слов';$('stats').textContent=`Слов: ${words.length} · Выучено: ${state.known.length} · Ошибки: ${state.wrong.length}`;$('progress').max=words.length;$('progress').value=state.known.length;$('nav').innerHTML='';for(let m of ['Карточки','Тест','Ввод перевода','Словарь','Добавить']){let b=document.createElement('button');b.textContent=m;b.className=m===mode?'active':'';b.onclick=()=>{mode=m;reset()};$('nav').append(b)}let panel=$('panel');if(mode==='Добавить'){panel.innerHTML='<h2>Новое слово</h2><form id="add"><p><input required name="de" placeholder="Немецкое слово"></p><p><input required name="ru" placeholder="Перевод (через ;) "></p><p><input name="type" placeholder="Часть речи"></p><p><input name="ex" placeholder="Пример предложения"></p><button class="primary">Сохранить</button></form>';$('add').onsubmit=e=>{e.preventDefault();let w=Object.fromEntries(new FormData(e.target));w.id='c'+Date.now();state.custom.push(w);words.push(w);save();mode='Словарь';reset()};return}if(mode==='Словарь'){panel.innerHTML=`<div class="tablewrap"><table><thead><tr><th>НЕМЕЦКИЙ</th><th>РУССКИЙ</th><th>ЧАСТЬ РЕЧИ</th><th>ДЕЙСТВИЕ</th></tr></thead><tbody>${p.map(w=>`<tr><td><strong>${esc(w.de)}</strong> <button class="audio" data-s="${w.id}" aria-label="Озвучить">◖))</button></td><td class="translation">${esc(w.ru.replaceAll(';',', '))}</td><td><span class="tag">${esc(w.type)}</span></td><td class="rowactions"><button data-d="${w.id}">◎ Подробнее</button><button class="favorite" data-f="${w.id}">${state.fav.includes(w.id)?'✓ Добавлено':'+ Добавить'}</button></td></tr>`).join('')}</tbody></table>${p.length?'':'<p class="empty">Нет подходящих слов</p>'}</div>`;panel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(words.find(w=>w.id===b.dataset.s)));panel.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{toggle('fav',b.dataset.f);render()});panel.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{let w=words.find(w=>w.id===b.dataset.d);$('detailBody').innerHTML=`<span class="tag">${esc(w.type)}</span><h2>${esc(w.de)}</h2><p>${esc(w.ru.replaceAll(';',', '))}</p><hr><small>ПРИМЕР</small><p>${esc(w.ex||'Пример пока не добавлен')}</p><button id="detailSpeak">◖)) Озвучить слово</button>`;$('detailSpeak').onclick=()=>speak(w);$('detail').showModal()});return}if(!p.length){panel.textContent='Нет слов в этой категории.';return}index=(index+p.length)%p.length;let w=p[index];panel.innerHTML=`<div id="study"><small>${index+1} / ${p.length} · ${esc(w.type)}</small><div id="word">${esc(w.de)}</div><button id="audio">🔊 Озвучить</button> <button id="star">${state.fav.includes(w.id)?'★':'☆'}</button><div id="content"></div><p id="feedback"></p><div class="actions" style="justify-content:center"><button id="prev">← Назад</button><button id="next" class="primary">Далее →</button></div></div>`;$('audio').onclick=()=>speak(w);$('star').onclick=()=>{toggle('fav',w.id);render()};$('next').onclick=next;$('prev').onclick=()=>{index--;reveal=false;answered=false;choices=[];render()};let c=$('content');if(mode==='Карточки'){c.innerHTML=reveal?`<h2>${esc(w.ru)}</h2><p>${esc(w.ex)}</p><button id="known" class="primary">Знаю слово</button> <button id="later">Повторить</button>`:'<p><button id="show">Показать перевод</button></p>';if(reveal){$('known').onclick=()=>{if(!state.known.includes(w.id))state.known.push(w.id);state.wrong=state.wrong.filter(x=>x!==w.id);save();next()};$('later').onclick=()=>{if(!state.wrong.includes(w.id))state.wrong.push(w.id);save();next()}}else $('show').onclick=()=>{reveal=true;render()};return}function check(ok){if(answered)return;answered=true;if(ok){state.wrong=state.wrong.filter(x=>x!==w.id)}else if(!state.wrong.includes(w.id))state.wrong.push(w.id);save();$('feedback').className=ok?'good':'bad';$('feedback').textContent=(ok?'Правильно! ':'Правильный ответ: ')+w.ru+(w.ex?' · '+w.ex:'');c.querySelectorAll('button,input').forEach(b=>b.disabled=true)}if(mode==='Тест'){if(!choices.length)choices=[w,...words.filter(x=>x.id!==w.id&&x.ru!==w.ru).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);c.innerHTML='<p>Выбери перевод</p><div id="options"></div>';choices.forEach(x=>{let b=document.createElement('button');b.textContent=x.ru;b.onclick=()=>check(x.id===w.id);$('options').append(b)})}else{c.innerHTML='<p>Введи один из вариантов перевода</p><form id="answer"><input id="translation" required autocomplete="off" placeholder="Перевод"><button>Проверить</button></form>';$('answer').onsubmit=e=>{e.preventDefault();let norm=s=>s.trim().toLowerCase().replace(/ё/g,'е');check(w.ru.split(';').some(x=>norm(x)===norm($('translation').value)))}}}$('part').onchange=reset;$('search').oninput=reset;$('filter').onchange=reset;render();</script></body></html>
+const base=raw.split('\n').map((s,i)=>{let [de,ru,type,ex]=s.split('|');return {id:'b'+i,de:de.trim(),ru,type,ex}});const speakingRaw=`Ich heiße ... und komme aus ...|Меня зовут ... и я из ...
+Ich wohne seit ... in Deutschland.|Я живу в Германии с ...
+In meiner Freizeit mache ich gern ...|В свободное время я люблю ...
+Ich interessiere mich besonders für ...|Я особенно интересуюсь ...
+Zurzeit arbeite ich als ...|В настоящее время я работаю ...
+Ich suche eine Stelle als ...|Я ищу работу в качестве ...
+Ich habe Erfahrung im Bereich ...|У меня есть опыт в сфере ...
+Meine Stärken sind Zuverlässigkeit und Teamfähigkeit.|Мои сильные стороны — надёжность и умение работать в команде.
+Ich möchte meine Deutschkenntnisse verbessern.|Я хотел бы улучшить знания немецкого языка.
+Mein Ziel ist es, eine Ausbildung zu machen.|Моя цель — получить профессиональное образование.
+Meiner Meinung nach ist das eine gute Idee.|По моему мнению, это хорошая идея.
+Ich bin der Meinung, dass ...|Я придерживаюсь мнения, что ...
+Ich denke, dass ...|Я думаю, что ...
+Ich glaube, dass ...|Я считаю, что ...
+Für mich ist besonders wichtig, dass ...|Для меня особенно важно, чтобы ...
+Ein Vorteil ist, dass ...|Преимущество состоит в том, что ...
+Ein Nachteil ist, dass ...|Недостаток состоит в том, что ...
+Einerseits ..., andererseits ...|С одной стороны ..., с другой стороны ...
+Zum Beispiel könnte man ...|Например, можно было бы ...
+Deshalb finde ich, dass ...|Поэтому я считаю, что ...
+Da stimme ich dir zu.|Я с тобой согласен.
+Da bin ich anderer Meinung.|Здесь я придерживаюсь другого мнения.
+Ich verstehe deinen Standpunkt, aber ...|Я понимаю твою точку зрения, но ...
+Das sehe ich genauso.|Я вижу это точно так же.
+Ich bin nicht ganz sicher, ob ...|Я не совсем уверен, ... ли.
+Was hältst du davon?|Что ты об этом думаешь?
+Wie wäre es, wenn wir ...?|Как насчёт того, чтобы нам ...?
+Wir könnten gemeinsam ...|Мы могли бы вместе ...
+Ich schlage vor, dass wir ...|Я предлагаю, чтобы мы ...
+Das ist ein guter Vorschlag.|Это хорошее предложение.
+Wann würde es dir passen?|Когда тебе было бы удобно?
+Hast du am ... Zeit?|У тебя есть время в ...?
+Dann treffen wir uns um ...|Тогда встретимся в ...
+Wo wollen wir uns treffen?|Где мы хотим встретиться?
+Ich kümmere mich um ...|Я позабочусь о ...
+Kannst du bitte ... übernehmen?|Ты можешь, пожалуйста, взять на себя ...?
+Entschuldigung, könnten Sie mir bitte helfen?|Извините, не могли бы Вы мне помочь?
+Könnten Sie das bitte wiederholen?|Не могли бы Вы это повторить?
+Ich habe leider nicht alles verstanden.|К сожалению, я не всё понял.
+Was bedeutet dieses Wort?|Что означает это слово?
+Ich hätte gern einen Termin.|Я хотел бы записаться на приём.
+Ich möchte den Termin verschieben.|Я хотел бы перенести встречу.
+Leider kann ich an diesem Tag nicht kommen.|К сожалению, я не могу прийти в этот день.
+Vielen Dank für Ihr Verständnis.|Большое спасибо за Ваше понимание.
+Ich möchte mich über ... beschweren.|Я хотел бы пожаловаться на ...
+Leider funktioniert ... nicht.|К сожалению, ... не работает.
+Ich bitte Sie um eine schnelle Lösung.|Я прошу Вас о быстром решении проблемы.
+Auf dem Bild sehe ich ...|На картинке я вижу ...
+Im Vordergrund befindet sich ...|На переднем плане находится ...
+Im Hintergrund kann man ... sehen.|На заднем плане можно увидеть ...`;const speaking=speakingRaw.split('\n').map((s,i)=>{let [de,ru]=s.split('|');return {id:'s'+i,de,ru}});let state;try{state=JSON.parse((localStorage.getItem('fira1')||localStorage.getItem('wortstudio1')))||{}}catch(e){state={}};state={known:[],fav:[],wrong:[],custom:[],...state};let words=[...base,...state.custom],mode='Словарь',index=0,reveal=false,answered=false,choices=[];const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function exampleFor(w){if(w.ex&&w.ex.trim())return w.ex.trim();if(w.type==='Verb')return `Das Verb „${w.de}“ wird im Alltag oft benutzt.`;if(w.type==='Nomen')return `Das Wort „${w.de}“ kommt häufig vor.`;if(w.type==='Adjektiv')return `Das Adjektiv „${w.de}“ ist wichtig.`;if(w.type==='Adverb')return `Das Wort „${w.de}“ wird häufig verwendet.`;return `Der Ausdruck „${w.de}“ ist beim Sprechen nützlich.`}function save(){try{localStorage.setItem('fira1',JSON.stringify(state))}catch(e){}}function toggle(k,id){state[k]=state[k].includes(id)?state[k].filter(x=>x!==id):[...state[k],id];save()}function oldPool(){let q=$('search').value.toLowerCase(),f=$('filter').value;return words.filter(w=>( $('part').value==='all'||w.type===$('part').value)&&(w.de+' '+w.ru).toLowerCase().includes(q)&&(f==='all'||(f==='new'?!state.known.includes(w.id):state[f].includes(w.id)))).sort((a,b)=>a.de.replace(/^(der|die|das) /,'').localeCompare(b.de.replace(/^(der|die|das) /,''),'de'))}function speak(w){if(!window.speechSynthesis){alert('Озвучивание недоступно');return}let u=new SpeechSynthesisUtterance(w.de);u.lang='de-DE';speechSynthesis.cancel();speechSynthesis.speak(u)}function reset(){stopQuizClock();quiz=null;wordRanks=new Map(shuffle(words.map(w=>w.id)).map((id,i)=>[id,i]));index=0;reveal=false;answered=false;choices=[];render()}function next(){index++;reveal=false;answered=false;choices=[];render()}function render(){let p=pool();$('count').textContent=words.length+' слов';$('stats').textContent=`Слов: ${words.length} · Выучено: ${state.known.length} · Ошибки: ${state.wrong.length}`;$('progress').max=words.length;$('progress').value=state.known.length;$('nav').innerHTML='';for(let m of ['Карточки','Тест','Ввод перевода','Говорение','Времена',associationMode,examMode,'Словарь','Добавить']){let b=document.createElement('button');b.textContent=m;b.className=m===mode?'active':'';b.onclick=()=>{mode=m;reset()};$('nav').append(b)}let panel=$('panel');if(mode===examMode){renderExamPhrases(panel);return}if(mode===associationMode){renderAssociations(panel);return}if(mode==='Тест'){renderQuiz(p);return}if(mode==='Времена'){renderGrammar();return}if(mode==='Говорение'){let s=speaking[(index+speaking.length)%speaking.length];panel.innerHTML=`<div id="study"><small>Разговорная практика · ${index+1} / ${speaking.length}</small><div id="word" style="font-size:clamp(24px,4vw,36px)">${esc(s.de)}</div><h2>${esc(s.ru)}</h2><p>Повтори фразу вслух несколько раз и замени многоточие своей информацией.</p><button id="audio">🔊 Озвучить</button><div class="actions" style="justify-content:center;margin-top:22px"><button id="prev">← Назад</button><button id="next" class="primary">Далее →</button></div></div>`;$('audio').onclick=()=>speak(s);$('next').onclick=next;$('prev').onclick=()=>{index--;render()};return}if(mode==='Добавить'){panel.innerHTML='<h2>Новое слово</h2><form id="add"><p><input required name="de" placeholder="Немецкое слово"></p><p><input required name="ru" placeholder="Перевод (через ;) "></p><p><select name="type" aria-label="Часть речи"><option>Verb</option><option>Nomen</option><option>Adjektiv</option><option>Adverb</option><option>Ausdruck</option></select> <select name="level" aria-label="Уровень"><option>A1</option><option>A2</option><option>B1</option></select></p><p><input name="ex" placeholder="Пример предложения"></p><p><input name="exRu" placeholder="Перевод примера на русский"></p><button class="primary">Сохранить</button></form>';$('add').onsubmit=e=>{e.preventDefault();let w=Object.fromEntries(new FormData(e.target));w.id='c'+Date.now();state.custom.push(w);words.push(w);save();mode='Словарь';reset()};return}if(mode==='Словарь'){panel.innerHTML=`<div class="tablewrap"><table><thead><tr><th>НЕМЕЦКИЙ</th><th>РУССКИЙ</th><th>ЧАСТЬ РЕЧИ</th><th>ДЕЙСТВИЕ</th></tr></thead><tbody>${p.map(w=>`<tr><td><strong>${esc(w.de)}</strong> <button class="audio" data-s="${w.id}" aria-label="Озвучить">◖))</button></td><td class="translation">${esc(w.ru.replaceAll(';',', '))}</td><td><span class="tag">${esc(w.type)} · ${levelOf(w)}</span></td><td class="rowactions"><button data-d="${w.id}">◎ Подробнее</button><button class="favorite" data-f="${w.id}">${state.fav.includes(w.id)?'✓ Добавлено':'+ Добавить'}</button></td></tr>`).join('')}</tbody></table>${p.length?'':'<p class="empty">Нет подходящих слов</p>'}</div>`;panel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(words.find(w=>w.id===b.dataset.s)));panel.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{toggle('fav',b.dataset.f);render()});panel.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{let w=words.find(w=>w.id===b.dataset.d);$('detailBody').innerHTML=`<span class="tag">${esc(w.type)}</span><h2>${esc(w.de)}</h2><p>${esc(w.ru.replaceAll(';',', '))}</p><hr><small>ПРИМЕР</small>${pairHTML(w)}<button id="detailSpeak">◖)) Озвучить слово</button>`;$('detailSpeak').onclick=()=>speak(w);$('detail').showModal()});return}if(!p.length){panel.textContent='Нет слов в этой категории.';return}index=(index+p.length)%p.length;let w=p[index];panel.innerHTML=`<div id="study"><small>${index+1} / ${p.length} · ${esc(w.type)} · ${levelOf(w)}</small><div id="word">${esc(w.de)}</div><button id="audio">🔊 Озвучить</button> <button id="star">${state.fav.includes(w.id)?'★':'☆'}</button><div id="content"></div><p id="feedback"></p><div class="actions" style="justify-content:center"><button id="prev">← Назад</button><button id="next" class="primary">Далее →</button></div></div>`;$('audio').onclick=()=>speak(w);$('star').onclick=()=>{toggle('fav',w.id);render()};$('next').onclick=next;$('prev').onclick=()=>{index--;reveal=false;answered=false;choices=[];render()};let c=$('content');if(mode==='Карточки'){c.innerHTML=reveal?`<h2>${esc(w.ru)}</h2>${pairHTML(w)}<button id="known" class="primary">Знаю слово</button> <button id="later">Повторить</button>`:'<p><button id="show">Показать перевод</button></p>';if(reveal){$('known').onclick=()=>{if(!state.known.includes(w.id))state.known.push(w.id);state.wrong=state.wrong.filter(x=>x!==w.id);save();next()};$('later').onclick=()=>{if(!state.wrong.includes(w.id))state.wrong.push(w.id);save();next()}}else $('show').onclick=()=>{reveal=true;render()};return}function check(ok){if(answered)return;answered=true;if(ok){state.wrong=state.wrong.filter(x=>x!==w.id)}else if(!state.wrong.includes(w.id))state.wrong.push(w.id);save();$('feedback').className=ok?'good':'bad';$('feedback').textContent=(ok?'Правильно! ':'Правильный ответ: ')+w.ru;$('feedback').insertAdjacentHTML('afterend',pairHTML(w));c.querySelectorAll('button,input').forEach(b=>b.disabled=true)}{c.innerHTML='<p>Введи один из вариантов перевода</p><form id="answer"><input id="translation" required autocomplete="off" placeholder="Перевод"><button>Проверить</button></form>';$('answer').onsubmit=e=>{e.preventDefault();let norm=s=>s.trim().toLowerCase().replace(/ё/g,'е');check(w.ru.split(';').some(x=>norm(x)===norm($('translation').value)))}}}
+const levelWords={A1:new Set(["abfahren","abholen","anfangen","anrufen","antworten","anziehen","arbeiten","aufhören","aufräumen","aufstehen","aufwachen","ausfüllen","ausgehen","ausmachen","aussehen","aussteigen","backen","baden","beginnen","bekommen","benutzen","bestellen","besuchen","bezahlen","bitten","bleiben","brauchen","bringen","buchstabieren","danken","dauern","denken","dürfen","einkaufen","einladen","einsteigen","erzählen","essen","fahren","fehlen","feiern","finden","fliegen","fragen","frühstücken","geben","gefallen","gehen","gehören","glauben","gratulieren","heißen","helfen","holen","hören","kaufen","kennen","kennenlernen","klingeln","kochen","kommen","kosten","lachen","laufen","leben","legen","lernen","lesen","liegen","machen","malen","meinen","mieten","mitbringen","mitkommen","mitnehmen","mögen","müssen","nehmen","öffnen","passen","planen","putzen","rauchen","rechnen","reden","reisen","sagen","schlafen","schließen","schmecken","schreiben","schwimmen","sehen","sein","schenken","schicken","singen","sitzen","sollen","spielen","sprechen","stehen","stellen","studieren","suchen","tanzen","telefonieren","tragen","treffen","trinken","tun","üben","umsteigen","verstehen","verkaufen","warten","waschen","weinen","werden","wiederholen","wissen","wohnen","wollen","wünschen","zahlen","zählen","zeigen","adresse","alter","anfang","angebot","antwort","apfel","arbeit","arzt","aufgabe","ausbildung","ausgang","auskunft","ausweis","auto","bahn","bahnhof","balkon","bank","baum","beispiel","bett","bier","bild","blume","brief","brot","bruder","buch","bus","butter","café","chef","computer","datum","deutsch","deutschland","dienstag","donnerstag","dorf","dusche","ei","eltern","e-mail","ende","essen","euro","familie","farbe","feier","fenster","ferien","fernseher","film","fisch","flasche","fleisch","flug","foto","frage","frau","freitag","freizeit","freund","freundin","frühstück","fuß","garten","geburtstag","geld","gemüse","geschäft","geschenk","getränk","glas","glück","großmutter","großvater","gruppe","haltestelle","hand","handy","haus","hausaufgabe","hemd","herr","hobby","hochzeit","hose","hotel","hund","jahr","job","junge","kaffee","kalender","karte","kartoffel","katze","kind","kino","kleid","kleidung","kollege","kollegin","kurs","küche","kühlschrank","laden","lampe","land","lehrer","lehrerin","lektion","leute","liste","mädchen","mann","markt","meer","milch","minute","mittag","mittwoch","monat","montag","morgen","mutter","musik","name","nacht","nachmittag","nachname","nummer","obst","oma","opa","papier","park","pause","person","pizza","platz","post","preis","problem","putzmittel","radio","rechnung","regen","reis","reise","restaurant","salat","samstag","saft","schlüssel","schrank","schule","schüler","schwester","see","seite","seife","sohn","sonne","sonntag","sport","sprache","stadt","straße","stuhl","stunde","supermarkt","tag","tasche","tee","telefon","teller","termin","test","text","ticket","tisch","tochter","training","tür","uhr","urlaub","vater","verkäufer","vorname","wasser","wein","weg","wetter","woche","wochenende","wohnung","wort","zeit","zeitung","zimmer","zug","alt","arm","bekannt","billig","blau","braun","breit","deutsch","dick","direkt","dunkel","einfach","eng","falsch","fertig","frei","fremd","frisch","früh","gelb","gern","gesund","gleich","groß","grün","gut","halb","heiß","hell","hoch","jung","kalt","kaputt","klar","klein","krank","kurz","lang","langsam","laut","leicht","leise","lieb","müde","nah","nass","nett","neu","normal","offen","pünktlich","reich","richtig","rot","ruhig","sauber","schlecht","schnell","schön","schwer","schwarz","spät","stark","teuer","voll","warm","weich","weiß","wichtig","wunderbar","zufrieden","auch","bald","dann"]),A2:new Set(["abgeben","abmelden","abnehmen","abschließen","absagen","abstellen","abwarten","achten","ändern","angeben","anhalten","anmelden","annehmen","ansehen","beantworten","beachten","bedienen","beenden","begrüßen","behalten","bedeuten","benötigen","beschreiben","besichtigen","besorgen","bestehen","betreuen","bewegen","blühen","brechen","brennen","buchen","drehen","drucken","drücken","einfallen","einpacken","einschalten","einschlafen","eintragen","einziehen","einzahlen","entdecken","entfernen","entschuldigen","ergänzen","erhalten","erinnern","erkennen","erklären","erlauben","erleben","erwarten","fallen","fangen","festhalten","folgen","frieren","fühlen","führen","funktionieren","füllen","gebrauchen","genießen","gewinnen","gewöhnen","hängen","heben","heiraten","herunterladen","hoffen","informieren","installieren","interessieren","kämpfen","klären","klappen","kleben","klettern","kontrollieren","kündigen","laden","landen","lassen","leihen","liefern","loben","lösen","lügen","melden","merken","messen","mitmachen","mitteilen","nachdenken","nachfragen","nähen","nennen","nutzen","ordnen","organisieren","packen","passieren","pflegen","prüfen","raten","reagieren","reichen","reklamieren","reparieren","reservieren","retten","riechen","rufen","sammeln","schaffen","schalten","scheinen","schieben","schlagen","schneiden","schützen","schweigen","senden","setzen","sparen","speichern","springen","spüren","stattfinden","steigen","sterben","stimmen","stören","streiten","tauschen","teilen","teilnehmen","testen","trainieren","träumen","trennen","treiben","trocknen","übersetzen","überweisen","umtauschen","umziehen","unterhalten","unternehmen","unterschreiben","untersuchen","verbessern","verbieten","verbinden","verbrauchen","verbringen","verdienen","vergessen","verlassen","verlängern","verletzen","verlieren","vermieten","verpassen","versuchen","vorbereiten","vorhaben","vorlesen","vorstellen","wachsen","wählen","warnen","wechseln","wecken","werfen","ziehen","zuhören","zunehmen","zurückgeben","zurückkommen","zusagen","zuschauen","abfahrt","abend","abendessen","abfall","abflug","absage","abschluss","abteilung","achtung","aktion","alltag","alphabet","ankunft","anmeldung","anruf","anzeige","apotheke","arbeitsplatz","arbeitszeit","atmosphäre","aufzug","ausflug","ausgang","ausgabe","ausland","ausstellung","autobahn","auswahl","behörde","bahnsteig","becher","bedienung","bedingung","bescheid","besuch","bewerbung","bewohner","bibliothek","blick","boden","box","brand","brieftasche","brille","brötchen","brücke","bürger","busfahrer","camping","chance","charakter","decke","diskussion","drucker","durst","ecke","eintritt","einkauf","einladung","einwohner","empfang","empfänger","empfehlung","entfernt","ergebnis","erlaubnis","erwachsene","fahrer","fahrkarte","fahrplan","fahrrad","fahrstuhl","fahrzeug","fehler","feiertag","feld","firma","flughafen","flugzeug","flur","form","formular","freude","freundschaft","führerschein","fußball","gebäude","gebühr","gefahr","gefühl","gegend","gehalt","gehweg","gemeinschaft","gepäck","gespräch","geschichte","gesundheit","gewitter","gewohnheit","gewicht","glas","glück","grenze","grund","haar","hafen","handtuch","hauptstadt","haushalt","heizung","helfer","herbst","herz","himmel","hosen","information","insel","internet","jahreszeit","jugend","jugendliche","kasse","keller","koffer","konto","konzert","kopf","kopie","körper","krankenhaus","krankenwagen","kino","küste","landkarte","landschaft","leben","lebenslauf","lebensmittel","leiter","leitung","lieferung","lohn","lust","luft","lärm","lösung","marke","markt","maschine","material","medikament","menge","mensch","miete","mitte","mitteilung","möbel","motor","müll","nachbar","nachricht","natur","nebel","nähe","notfall","ordnung","paket","pass","patient","pflicht","plan","polizei","praktikum","praxis","prospekt","prüfung","publikum","qualität","rabatt","rat","rathaus","raum","reklamation","reparatur","rezept","richtung","rückfahrt","sache","saison","satz","schalter","schicht","schild","schloss","schnee","schrank","schuh","schüssel","service","sicherheit","situation","sofa","sommer","sonderangebot","spiegel","spiel","spielplatz","station","steuer","stock","stockwerk","strecke","strom","taschengeld","taufe","teil","thema","theater","tier","titel","toilette","traum","treppe","treppenhaus","u-bahn","unfall","unterkunft","unterricht","untersuchung","veranstaltung","verbindung","verein","verkehr","verkauf","versicherung","versuch","vertrag","visum","vorschlag","vorstellung","wahl","wald","wand","wanderung","wechsel","wecker","weihnachten","werkstatt","winter","wunsch","zahnarzt","zeichen","ziel","zubehör","zugang","zukunft","aktiv","angenehm","anders","ausländisch","aufmerksam","automatisch","befreundet","beliebt","billig","bewusst","bunt","deutlich","دور","eindeutig","eilig","ehrlich","einsam","entfernt","erfreulich","extra","fair","fest","flexibel","fröhlich","gefährlich","geheim","gemeinsam","gemütlich","genau","geöffnet","gerade","geschlossen","getrennt","gewöhnlich","günstig","glücklich","hart","herzlich","hilfreich","höflich","hungrig","interessant","jährlich","klar","klein","kostenlos","kräftig","künstlich","lecker","ledig","locker","möglich","modern","mutig","natürlich","nervös","neugierig","nötig","öffentlich","ordentlich","praktisch","privat","regelmäßig","reif","rund","salzig","schade","scharf","schmal","schwach","sicher","sinnvoll","sofort","sportlich","still","streng","süß","sympathisch","täglich","technisch","traurig","trocken","typisch","unfreundlich","ungünstig","unfair","unklar","unpünktlich","unterschiedlich","verheiratet","verletzt","verschieden","wach","wahrscheinlich","windig","wöchentlich","wunderbar","zentral","also","außerdem","beinahe","damals","danach","daneben","dafür","dagegen","damit","darauf","darum","davon","dazu","dazwischen","deshalb"])};
+const originalRu=new Map(base.filter(w=>w.ex?.trim()).map((w,i)=>[w.id,["Он отклоняет предложение.","Знание немецкого — важное условие.","Она очень надёжная.","Я подаю заявление на вакансию.","У меня большой опыт.","Мы договариваемся о встрече.","Это трудное решение.","Мы хотим избежать ошибок.","Необходимо зарегистрироваться.","Большое спасибо за вашу поддержку.","Она подаёт заявление на субсидию.","Я пишу заявление о приёме на работу.","Пожалуйста, соблюдайте срок.","Кто за это отвечает?","Мне ещё надо кое-что сделать.","Воспользуйся этой возможностью.","Мы сравниваем цены.","Изменение заметно.","Это зависит от погоды.","Мне нужно принять решение.","Он проходит профессиональное обучение.","Она ищет работу.","Мы ищем жильё.","Он пишет жалобу.","Я могу порекомендовать этот курс.","Как с вами связаться?","Нам нужно перенести встречу.","Пожалуйста, подтвердите встречу.","Страховая компания покрывает расходы.","Она берёт на себя ответственность.","Товар в наличии.","Он регулярно тренируется.","Мы видим улучшение.","Причина неизвестна.","Это последствие аварии.","Я забочусь о детях.","Каждый может внести в это свой вклад.","Это старая привычка.","Я беру на себя эту задачу.","Она соответствует требованиям.","Она прекращает обучение на курсе.","Банк списывает сумму со счёта.","Страховая компания покрывает расходы.","Перекрой, пожалуйста, воду.","Учительница проверяет знание слов.","Срок действия договора истекает завтра.","Она сдаёт экзамен."][i]]));
+const newExamples={"abfahren":["Der Zug fährt um neun Uhr ab.","Поезд отправляется в девять часов."],"abgeben":["Sie müssen das Formular bis Freitag abgeben.","Вам нужно сдать бланк до пятницы."],"abholen":["Kannst du mich am Bahnhof abholen?","Можешь забрать меня с вокзала?"],"abmelden":["Ich möchte mein Auto abmelden.","Я хочу снять машину с регистрации."],"abnehmen":["Seit letzter Woche habe ich ein Kilo abgenommen.","С прошлой недели я похудел на килограмм."],"abschaffen":["Die Stadt will diese Regel abschaffen.","Город хочет отменить это правило."],"abschließen":["Hast du die Haustür abgeschlossen?","Ты запер входную дверь?"],"abschreiben":["Bitte schreib den Satz von der Tafel ab.","Пожалуйста, спиши предложение с доски."],"absagen":["Ich muss den Termin leider absagen.","К сожалению, мне нужно отменить встречу."],"abstellen":["Hier dürfen Sie Ihr Fahrrad nicht abstellen.","Здесь нельзя оставлять велосипед."],"abstimmen":["Wir stimmen morgen über den Vorschlag ab.","Завтра мы проголосуем по этому предложению."],"abtrocknen":["Ich spüle, und du kannst das Geschirr abtrocknen.","Я помою посуду, а ты можешь её вытереть."],"abwarten":["Warten wir erst einmal das Ergebnis ab.","Давайте сначала дождёмся результата."],"achten":["Achten Sie bitte auf die Stufe.","Осторожно, ступенька."],"ändern":["Kann ich meine Adresse noch ändern?","Я ещё могу изменить адрес?"],"anerkennen":["Die Behörde hat meinen Abschluss anerkannt.","Ведомство признало мой диплом."],"anmelden":["Wo kann ich mich für den Kurs anmelden?","Где можно записаться на курс?"],"annehmen":["Sie hat das Angebot angenommen.","Она приняла предложение."],"anpassen":["Wir müssen den Plan an die neue Situation anpassen.","Нам нужно адаптировать план к новой ситуации."],"antworten":["Warum antwortest du nicht auf meine Nachricht?","Почему ты не отвечаешь на моё сообщение?"],"anziehen":["Zieh bitte deine Jacke an.","Надень, пожалуйста, куртку."],"aufhören":["Der Regen hat endlich aufgehört.","Дождь наконец прекратился."],"aufräumen":["Ich muss noch mein Zimmer aufräumen.","Мне ещё надо прибраться в комнате."],"aufwachen":["Ich bin heute sehr früh aufgewacht.","Сегодня я проснулся очень рано."],"ausfüllen":["Können Sie bitte dieses Formular ausfüllen?","Не могли бы вы заполнить этот бланк?"],"ausgehen":["Wir gehen heute Abend zusammen aus.","Сегодня вечером мы вместе куда-нибудь пойдём."],"ausmachen":["Mach bitte das Licht aus.","Выключи, пожалуйста, свет."],"aussehen":["Das sieht sehr gut aus.","Это выглядит очень хорошо."],"aussteigen":["Wir müssen an der nächsten Haltestelle aussteigen.","Нам нужно выйти на следующей остановке."],"backen":["Meine Mutter backt einen Kuchen.","Моя мама печёт пирог."],"baden":["Im Sommer baden wir oft im See.","Летом мы часто купаемся в озере."],"beginnen":["Der Unterricht beginnt um acht Uhr.","Занятия начинаются в восемь часов."],"bekommen":["Ich habe gestern einen Brief bekommen.","Вчера я получил письмо."],"benutzen":["Darf ich dein Handy benutzen?","Можно воспользоваться твоим телефоном?"],"bestellen":["Ich möchte einen Kaffee bestellen.","Я хотел бы заказать кофе."],"besuchen":["Am Sonntag besuchen wir unsere Eltern.","В воскресенье мы навещаем родителей."],"bezahlen":["Kann ich mit Karte bezahlen?","Можно заплатить картой?"],"bitten":["Kann ich dich um Hilfe bitten?","Могу я попросить тебя о помощи?"],"bleiben":["Heute bleibe ich zu Hause.","Сегодня я остаюсь дома."],"brauchen":["Brauchst du noch Zeit?","Тебе нужно ещё время?"],"bringen":["Ich bringe dir ein Glas Wasser.","Я принесу тебе стакан воды."],"buchstabieren":["Können Sie Ihren Namen bitte buchstabieren?","Не могли бы вы произнести своё имя по буквам?"],"danken":["Ich danke Ihnen für Ihre Hilfe.","Я благодарю вас за помощь."],"dauern":["Wie lange dauert die Fahrt?","Сколько длится поездка?"],"denken":["Was denkst du darüber?","Что ты об этом думаешь?"],"dürfen":["Darf ich hier parken?","Можно здесь парковаться?"],"einladen":["Wir laden euch zum Essen ein.","Мы приглашаем вас поесть вместе."],"einsteigen":["Steigen Sie bitte vorne ein.","Входите, пожалуйста, через переднюю дверь."],"erzählen":["Er erzählt uns von seiner Reise.","Он рассказывает нам о своей поездке."],"fehlen":["In diesem Formular fehlt noch die Unterschrift.","В этом бланке не хватает подписи."],"feiern":["Wir feiern am Samstag meinen Geburtstag.","В субботу мы отмечаем мой день рождения."],"finden":["Ich kann meinen Schlüssel nicht finden.","Я не могу найти свой ключ."],"fliegen":["Wir fliegen morgen nach Spanien.","Завтра мы летим в Испанию."],"das Abendessen":["Das Abendessen ist fertig.","Ужин готов."],"die Abfahrt":["Bis zur Abfahrt haben wir noch Zeit.","До отправления у нас ещё есть время."],"der Abfall":["Der Abfall gehört in die graue Tonne.","Мусор нужно выбрасывать в серый контейнер."],"der Abflug":["Der Abflug ist für 14 Uhr geplant.","Вылет запланирован на 14 часов."],"die Adresse":["Kannst du mir deine Adresse schicken?","Можешь прислать мне свой адрес?"],"das Alter":["Bitte geben Sie Ihr Alter an.","Укажите, пожалуйста, свой возраст."],"der Anfang":["Am Anfang war Deutsch für mich schwer.","Сначала немецкий давался мне трудно."],"das Angebot":["Das Angebot gilt nur bis Freitag.","Предложение действует только до пятницы."],"die Antwort":["Ich warte noch auf eine Antwort.","Я всё ещё жду ответа."],"der Apfel":["Möchtest du einen Apfel?","Хочешь яблоко?"],"die Apotheke":["Die Apotheke schließt um sechs.","Аптека закрывается в шесть."],"die Anmeldung":["Die Anmeldung ist kostenlos.","Регистрация бесплатная."],"arbeiten":["Ich arbeite heute bis fünf Uhr.","Сегодня я работаю до пяти."],"anfangen":["Der Deutschkurs fängt am Montag an.","Курс немецкого начинается в понедельник."],"anrufen":["Ich rufe dich morgen an.","Я позвоню тебе завтра."],"aufstehen":["Ich stehe um sieben Uhr auf.","Я встаю в семь часов."],"einkaufen":["Wir kaufen am Samstag ein.","Мы делаем покупки в субботу."],"essen":["Was möchtest du heute essen?","Что ты хочешь сегодня поесть?"],"fahren":["Ich fahre mit dem Bus zur Arbeit.","Я езжу на работу на автобусе."],"gehen":["Wir gehen gleich nach Hause.","Мы сейчас пойдём домой."],"fragen":["Darf ich dich etwas fragen?","Можно тебя кое о чём спросить?"],"kommen":["Wann kommst du nach Hause?","Когда ты придёшь домой?"],"lernen":["Ich lerne jeden Tag Deutsch.","Я учу немецкий каждый день."],"lesen":["Sie liest abends ein Buch.","По вечерам она читает книгу."],"machen":["Was machst du am Wochenende?","Что ты делаешь на выходных?"],"weiß":["Das Haus ist weiß.","Дом белый."],"schlafen":["Das Kind schläft schon.","Ребёнок уже спит."],"sehen":["Wir sehen uns morgen.","Увидимся завтра."],"schreiben":["Ich schreibe dir später.","Я напишу тебе позже."],"sprechen":["Sprechen Sie Deutsch?","Вы говорите по-немецки?"],"trinken":["Ich trinke morgens Kaffee.","По утрам я пью кофе."],"verstehen":["Ich verstehe diese Frage nicht.","Я не понимаю этот вопрос."],"wohnen":["Wir wohnen in einer kleinen Stadt.","Мы живём в маленьком городе."],"sein":["Ich bin heute zu Hause.","Сегодня я дома."],"werden":["Es wird langsam dunkel.","Постепенно темнеет."],"die Arbeit":["Meine Arbeit beginnt um acht Uhr.","Моя работа начинается в восемь."],"der Arzt":["Der Arzt hat heute keine Termine mehr frei.","У врача на сегодня больше нет свободных приёмов."],"das Auto":["Das Auto steht vor dem Haus.","Машина стоит перед домом."],"der Bahnhof":["Der Bahnhof ist gleich um die Ecke.","Вокзал сразу за углом."],"das Brot":["Das Brot ist noch warm.","Хлеб ещё тёплый."],"das Buch":["Das Buch liegt auf dem Tisch.","Книга лежит на столе."],"der Bus":["Der Bus kommt in zehn Minuten.","Автобус приедет через десять минут."],"die Frage":["Die Frage ist nicht einfach.","Вопрос непростой."],"das Geld":["Ich habe nicht genug Geld dabei.","У меня с собой недостаточно денег."],"das Haus":["Das Haus hat einen kleinen Garten.","У дома есть небольшой сад."],"das Kind":["Das Kind spielt im Garten.","Ребёнок играет в саду."],"die Schule":["Die Schule liegt neben dem Park.","Школа находится рядом с парком."],"das Wasser":["Möchtest du ein Glas Wasser?","Хочешь стакан воды?"],"die Wohnung":["Unsere Wohnung hat drei Zimmer.","В нашей квартире три комнаты."],"der Zug":["Der Zug hat heute Verspätung.","Сегодня поезд опаздывает."],"gut":["Das klingt gut.","Звучит хорошо."],"klein":["Die Küche ist sehr klein.","Кухня очень маленькая."],"schnell":["Der Hund läuft sehr schnell.","Собака очень быстро бегает."],"wichtig":["Dieser Termin ist wichtig.","Эта встреча важна."],"heute":["Heute habe ich frei.","Сегодня у меня выходной."],"auch":["Ich komme auch mit.","Я тоже пойду с вами."],"bald":["Wir sehen uns bald wieder.","Мы скоро снова увидимся."],"dann":["Dann treffen wir uns um sechs.","Тогда встретимся в шесть."],"allerdings":["Das ist möglich, allerdings nicht heute.","Это возможно, но не сегодня."],"also":["Also, was machen wir jetzt?","Итак, что будем делать теперь?"],"andererseits":["Andererseits haben wir noch genug Zeit.","С другой стороны, у нас ещё достаточно времени."],"anfangs":["Anfangs war der Kurs schwierig.","Поначалу курс был сложным."],"anschließend":["Anschließend gehen wir ins Café.","После этого мы пойдём в кафе."],"ansonsten":["Ansonsten ist alles in Ordnung.","В остальном всё в порядке."],"außerdem":["Außerdem brauchen wir noch Milch.","Кроме того, нам ещё нужно молоко."],"beinahe":["Ich habe beinahe den Bus verpasst.","Я чуть не опоздал на автобус."],"bereits":["Sie ist bereits zu Hause.","Она уже дома."],"bisher":["Bisher hat alles gut geklappt.","До сих пор всё шло хорошо."],"dabei":["Ich helfe dir dabei.","Я помогу тебе с этим."],"dadurch":["Dadurch sparen wir Zeit.","Благодаря этому мы экономим время."],"dafür":["Dafür habe ich heute keine Zeit.","На это у меня сегодня нет времени."],"dagegen":["Ich habe nichts dagegen.","Я не возражаю."],"daher":["Daher kann ich heute nicht kommen.","Поэтому я сегодня не смогу прийти."],"damals":["Damals wohnte ich noch in Berlin.","Тогда я ещё жил в Берлине."],"damit":["Damit kannst du die Tür öffnen.","Этим можно открыть дверь."],"danach":["Was hast du danach gemacht?","Что ты делал после этого?"],"daneben":["Der Schlüssel liegt daneben.","Ключ лежит рядом."],"darauf":["Ich freue mich darauf.","Я с нетерпением этого жду."],"daraus":["Daraus können wir etwas lernen.","Из этого мы можем извлечь урок."],"darin":["Die Schlüssel sind darin.","Ключи внутри."],"darüber":["Wir sprechen morgen darüber.","Мы поговорим об этом завтра."],"darum":["Darum bin ich hier.","Поэтому я здесь."],"davon":["Ich habe nichts davon gewusst.","Я ничего об этом не знал."],"dazu":["Was sagst du dazu?","Что ты на это скажешь?"],"dazwischen":["Der Tisch steht dazwischen.","Стол стоит между ними."],"demnach":["Demnach müssen wir nichts bezahlen.","Значит, нам не нужно ничего платить."],"dennoch":["Es regnet, dennoch gehen wir spazieren.","Идёт дождь, и всё же мы идём гулять."],"deshalb":["Ich bin krank, deshalb bleibe ich zu Hause.","Я болею, поэтому остаюсь дома."]};
+
+const levelOf=w=>['A1','A2','B1'].includes(w.level)?w.level:['A1','A2'].find(level=>levelWords[level].has(sortKey(w).toLowerCase()))||'B1';
+const sortKey=w=>w.de.replace(/^(?:(?:der|die|das) |sich )/i,'').trim();
+function shuffle(list){
+  const out=[...list];
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+  return out;
+}
+let wordRanks=new Map(),quiz=null,clock=null,grammarIndex=0;
+const quizParts=[['all','Все части речи'],['Verb','Verb — глаголы'],['Nomen','Nomen — существительные'],['Adjektiv','Adjektiv — прилагательные'],['Adverb','Adverb — наречия'],['Ausdruck','Ausdruck — выражения']];
+function partAndLevel(w,part=$('part').value,level=$('wordLevel').value){
+  return (part==='all'||w.type===part)&&(level==='all'||levelOf(w)===level);
+}
+function pool(){
+  const list=oldPool().filter(w=>partAndLevel(w));
+  return $('wordOrder').value==='random'?list.sort((a,b)=>(wordRanks.get(a.id)??0)-(wordRanks.get(b.id)??0)):list.sort((a,b)=>sortKey(a).localeCompare(sortKey(b),'de'));
+}
+function examplePair(w){
+  if(w.ex?.trim()&&(originalRu.has(w.id)||w.exRu?.trim()))return [w.ex.trim(),originalRu.get(w.id)||w.exRu.trim()];
+  if(Object.hasOwn(newExamples,w.de))return newExamples[w.de];
+  const ru=w.ru.split(';')[0].trim();
+  const pairs={
+    Verb:[`Wie benutzt man das Verb „${w.de}“?`,`Как употребляется глагол «${ru}»?`],
+    Nomen:[`Was bedeutet das Nomen „${w.de}“?`,`Что означает существительное «${ru}»?`],
+    Adjektiv:[`Was bedeutet das Adjektiv „${w.de}“?`,`Что означает прилагательное «${ru}»?`],
+    Adverb:[`Wann benutzt man das Adverb „${w.de}“?`,`Когда употребляется наречие «${ru}»?`],
+  };
+  return pairs[w.type]||[`Was bedeutet „${w.de}“?`,`Что означает «${ru}»?`];
+}
+function pairHTML(w){
+  const [de,ru]=examplePair(w);
+  return `<div class="example-pair"><p lang="de">${esc(de)}</p><p class="translation" lang="ru">${esc(ru)}</p></div>`;
+}
+function stopQuizClock(){if(clock!==null){clearInterval(clock);clock=null}}
+function translations(w){return [...new Set(w.ru.split(';').map(x=>x.trim().toLowerCase().replace(/ё/g,'е')).filter(Boolean))]}
+function quizChoices(w,part=$('part').value,level=$('wordLevel').value){
+  const used=new Set(translations(w)), options=[w];
+  for(const candidate of shuffle(words.filter(candidate=>partAndLevel(candidate,part,level)))){
+    if(candidate.id===w.id)continue;
+    const meanings=translations(candidate);
+    if(!meanings.length||meanings.some(x=>used.has(x)))continue;
+    meanings.forEach(x=>used.add(x));options.push(candidate);
+    if(options.length===4)break;
+  }
+  return shuffle(options);
+}
+function finishQuiz(reason){
+  if(!quiz||quiz.finished)return;
+  stopQuizClock();quiz.finished=reason;renderQuiz([]);
+}
+function tickQuiz(){
+  if(!quiz?.deadline||quiz.finished)return;
+  const left=Math.max(0,Math.ceil((quiz.deadline-Date.now())/1000));
+  if(!left){finishQuiz('Время вышло');return}
+  $('quizClock').textContent=`⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+}
+function quizFilterHTML(){
+  return `<div class="quiz-filter"><label for="quizPart">Часть речи в викторине:</label><select id="quizPart">${quizParts.map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div>`;
+}
+function bindQuizFilter(){
+  const select=$('quizPart');
+  select.value=quiz.part;
+  select.onchange=()=>{$('part').value=select.value;reset()};
+}
+function renderQuiz(list){
+  const panel=$('panel');
+  if(!quiz){
+    const seconds=Number($('quizTime').value);
+    quiz={list:[...list],part:$('part').value,level:$('wordLevel').value,at:0,total:0,correct:0,question:null,deadline:seconds?Date.now()+1000*seconds:0};
+  }
+  if(quiz.finished){
+    panel.innerHTML=`<div id="study"><h2>${esc(quiz.finished)}</h2><p>Правильных ответов: <strong>${quiz.correct} из ${quiz.total}</strong></p><button class="primary" id="quizRestart">Начать заново</button></div>`;
+    $('quizRestart').onclick=reset;return;
+  }
+  if(!quiz.list.length){
+    panel.innerHTML=`<div id="study">${quizFilterHTML()}<p>Нет слов в этой категории. Измените фильтры.</p></div>`;
+    bindQuizFilter();return;
+  }
+  const w=quiz.list[quiz.at];
+  if(!quiz.question)quiz.question={options:quizChoices(w,quiz.part,quiz.level),selected:null};
+  const q=quiz.question, noChoices=q.options.length<2;
+  panel.innerHTML=`<div id="study">${quizFilterHTML()}<div id="quizStatus"><small>${quiz.at+1} / ${quiz.list.length} · Текущее слово: ${esc(w.type)} · ${levelOf(w)}</small><strong id="quizClock"></strong></div><div id="word" lang="de">${esc(w.de)}</div>
+  <button id="audio">🔊 Озвучить</button> <button id="star" aria-label="Избранное">${state.fav.includes(w.id)?'★':'☆'}</button>
+  <p>${noChoices?'Не хватает разных вариантов для этих фильтров.':'Выбери перевод'}</p><div id="options" class="quiz-options"></div>
+  <div id="quizFeedback" aria-live="polite"></div><div class="actions" style="justify-content:center"><button id="quizNext" class="primary">${quiz.at+1===quiz.list.length?'Завершить':'Далее →'}</button>${quiz.deadline?'<button id="quizStop">Завершить сейчас</button>':''}</div></div>`;
+  bindQuizFilter();
+  $('audio').onclick=()=>speak(w);
+  $('star').onclick=()=>{toggle('fav',w.id);renderQuiz([])};
+  if($('quizStop'))$('quizStop').onclick=()=>finishQuiz('Викторина завершена');
+  $('quizNext').onclick=()=>{if(quiz.at+1===quiz.list.length){finishQuiz('Викторина завершена');return}quiz.at++;quiz.question=null;renderQuiz([])};
+  for(const option of noChoices?[]:q.options){
+    const b=document.createElement('button');
+    b.textContent=option.ru.replaceAll(';',', ');
+    if(q.selected!==null){b.disabled=true;if(option.id===w.id)b.className='good';else if(q.selected===option.id)b.className='bad'}
+    b.onclick=()=>{
+      if(quiz.deadline&&Date.now()>=quiz.deadline){finishQuiz('Время вышло');return}
+      if(q.selected!==null)return;
+      q.selected=option.id;quiz.total++;
+      if(option.id===w.id){
+        quiz.correct++;state.wrong=state.wrong.filter(id=>id!==w.id);
+      }else if(!state.wrong.includes(w.id))state.wrong.push(w.id);
+      save();render();
+    };
+    $('options').append(b);
+  }
+  $('quizNext').disabled=!noChoices&&q.selected===null;
+  if(q.selected!==null){
+    const ok=q.selected===w.id;
+    $('quizFeedback').innerHTML=`<p class="${ok?'good':'bad'}">${ok?'Правильно!':'Правильный ответ: '+esc(w.ru.replaceAll(';',', '))}</p>${pairHTML(w)}`;
+  }
+  if(noChoices)$('quizFeedback').innerHTML=`<p>${esc(w.ru.replaceAll(';',', '))}</p>${pairHTML(w)}`;
+  if(quiz.deadline){if(clock===null)clock=setInterval(tickQuiz,200);tickQuiz()}
+}
+const grammar=[
+  ['Настоящее · Präsens','Для того, что происходит сейчас или регулярно. В обычном повествовательном предложении спрягаемый глагол занимает вторую позицию.',
+    [['Ich lerne jeden Tag Deutsch.','Я учу немецкий каждый день.'],['Heute arbeitet sie zu Hause.','Сегодня она работает дома.']],
+    'Heute ___ ich Deutsch.',['lerne','lernst','lernen'],0,'Сегодня я учу немецкий.'],
+  ['Прошедшее · Perfekt','Часто используется в разговоре: haben или sein + Partizip II. У глаголов движения вроде fahren и kommen часто используется sein.',
+    [['Ich habe gestern Deutsch gelernt.','Вчера я учил немецкий.'],['Wir sind nach Berlin gefahren.','Мы ездили в Берлин.']],
+    'Wir ___ gestern nach Berlin gefahren.',['haben','sind','hat'],1,'Вчера мы ездили в Берлин.'],
+  ['Прошедшее · Präteritum','Часто встречается в письменных рассказах. Формы war, hatte и модальных глаголов употребляются и в разговоре.',
+    [['Gestern war ich krank.','Вчера я болел.'],['Sie hatte keine Zeit.','У неё не было времени.']],
+    'Gestern ___ ich krank.',['ist','bin','war'],2,'Вчера я болел.'],
+  ['Будущее · Futur I','Спрягаем werden и ставим инфинитив в конец. С указанием времени будущее часто выражают и через Präsens: Morgen arbeite ich.',
+    [['Ich werde morgen Deutsch lernen.','Завтра я буду учить немецкий.'],['Wir werden nächste Woche umziehen.','На следующей неделе мы переедем.']],
+    'Morgen ___ ich dich anrufen.',['wirst','werde','werden'],1,'Завтра я позвоню тебе.'],
+];
+function renderGrammar(){
+  const g=grammar[grammarIndex];
+  $('panel').innerHTML=`<div id="study"><h2>Времена в немецком</h2><div id="grammarTabs" class="actions" style="justify-content:center"></div>
+  <h3>${esc(g[0])}</h3><p>${esc(g[1])}</p><div class="grammar-grid">${g[2].map(([de,ru],i)=>`<div class="grammar-card"><p lang="de">${esc(de)}</p><p lang="ru">${esc(ru)}</p><button data-grammar-audio="${i}">🔊 Озвучить</button></div>`).join('')}</div>
+  <h3>Попробуй сам</h3><p lang="de">${esc(g[3])}</p><div id="grammarOptions" class="quiz-options"></div><p id="grammarFeedback" aria-live="polite"></p></div>`;
+  ['Präsens','Perfekt','Präteritum','Futur I'].forEach((label,i)=>{
+    const b=document.createElement('button');b.textContent=label;b.className=i===grammarIndex?'primary':'';
+    b.onclick=()=>{grammarIndex=i;renderGrammar()};$('grammarTabs').append(b);
+  });
+  $('panel').querySelectorAll('[data-grammar-audio]').forEach(b=>b.onclick=()=>speak({de:g[2][Number(b.dataset.grammarAudio)][0]}));
+  g[4].forEach((label,i)=>{
+    const b=document.createElement('button');b.textContent=label;b.onclick=()=>{
+      const f=$('grammarFeedback');f.className=i===g[5]?'good':'bad';
+      f.textContent=(i===g[5]?'Правильно! ':'Правильный вариант: ')+g[3].replace('___',g[4][g[5]])+' — '+g[6];
+    };$('grammarOptions').append(b);
+  });
+}
+const b1Scenes={"abbrechen":"Представь сломанную посередине палочку: brechen — ломать, а действие обрывается, не дойдя до конца.","abbuchen":"В банковском приложении строка с суммой уходит со счёта: было 100 €, после операции стало 80 €.","abdecken":"Накрой кастрюлю крышкой, чтобы пар не выходил. В другом контексте страховка так же «накрывает» расходы.","abdrehen":"Поверни кран — струя остановится. Держи в памяти это движение: drehen — поворачивать.","abfragen":"Учитель закрывает правый столбец в словарике и спрашивает слова одно за другим.","ablaufen":"У договора заканчивается срок: представь, как последний день исчезает с календаря.","ablegen":"Перед экзаменатором кладут заполненный лист: eine Prüfung ablegen — сдавать экзамен.","ablehnen":"Рука отодвигает подписанный лист с предложением обратно. Связка: ein Angebot ablehnen.","abschaffen":"Старое правило вычёркивают из инструкции и удаляют навсегда, а не откладывают до завтра.","abschreiben":"Представь, как взгляд идёт от доски к тетради и рука переносит тот же текст слово в слово.","abstimmen":"Представь поднятые руки на собрании: все голосуют, чтобы принять решение.","abtrocknen":"Вымытая чашка блестит от капель. Полотенце убирает их, и чашка становится trocken — сухой.","abwarten":"Ты видишь кнопку «Отправить», но убираешь руку: сначала надо дождаться результата.","anerkennen":"Ведомство ставит штамп на иностранном дипломе: теперь его официально признают.","ankündigen":"На стене появляется афиша с датой будущего события: о нём объявили заранее.","anschaffen":"Представь мастерскую: вчера подъёмника не было, а сегодня привезли новый — его приобрели для работы.","anschließen":"Представь свободный штекер у розетки. После щелчка прибор впервые работает.","ansprechen":"Ты подходишь к человеку на улице и обращаешься к нему: «Entschuldigung, …».","ansteigen":"Линия цен ползёт по графику вверх, как по ступенькам. steigen — подниматься.","anstellen":"Начальник подписывает договор с новым работником: jemanden anstellen.","anwenden":"Правило сначала было только в учебнике, а теперь ты применяешь его в реальном разговоре.","auffallen":"На полке десять чёрных кружек и одна ярко-жёлтая. Она сразу бросается в глаза.","auffordern":"Модератор отдаёт микрофон следующему участнику и просит начать говорить: jemanden zum Sprechen auffordern.","aufgeben":"Незаконченный пазл остаётся на столе, а руки отодвигают детали: «Всё, сдаюсь».","aufhalten":"Ты уже почти вышел, но тебя останавливают у двери ещё на пять минут.","aufheben":"Сначала подними упавший ключ: etwas aufheben. Для другого значения представь, что запрет снимают: ein Verbot aufheben.","auflösen":"Кусочек сахара исчезает в горячем чае: Zucker löst sich auf.","aufnehmen":"На диктофоне загорается красная точка: ein Gespräch aufnehmen.","auftreten":"Представь, как артист делает шаг на сцену: auf der Bühne auftreten.","aufwachsen":"На стене остаются отметки роста ребёнка — от живота взрослого до уровня его глаз.","ausbilden":"Мастер учит ученика работать руками, пока тот не сможет делать это сам.","ausfallen":"Ты подходишь к платформе, а на табло вместо времени написано: „Der Zug fällt aus.“","ausgeben":"Купюра выходит aus из кошелька, когда ты расплачиваешься за покупку.","aushalten":"Ты держишь руку над холодной водой и терпишь ещё несколько секунд: «Ich halte das aus».","ausnutzen":"Открывается короткое окно возможностей: die Gelegenheit ausnutzen — использовать случай.","ausreichen":"Ты пересчитываешь мелочь: ровно на билет. Смотришь на автомат: „Das reicht aus.“","ausrichten":"Знакомый просит передать привет другому человеку: „Richte ihm Grüße von mir aus.“","ausschließen":"Представь закрывающуюся дверь: один из вариантов оставляют снаружи и больше не рассматривают.","aussuchen":"Из ряда курток ты целенаправленно выбираешь одну и снимаешь её с вешалки.","austauschen":"Вы кладёте на стол по визитке, а забираете визитку друг друга: контакты обменялись.","auswandern":"Представь чемодан и билет в один конец: человек уезжает из страны, чтобы жить в другой.","auswählen":"В списке из десяти вариантов ты ставишь галочку напротив одного.","beantragen":"Ты заполняешь Antrag и отправляешь его в ведомство: подать заявление — etwas beantragen.","beeinflussen":"Ветер меняет направление летящего мяча: внешняя сила повлияла на результат.","befreien":"С двери снимают замок: jemand wird befreit — кого-то освобождают.","begegnen":"Два знакомых идут навстречу и неожиданно сталкиваются у входа в магазин.","begründen":"К мнению надо добавить Grund — причину: «Я так думаю, потому что…».","behaupten":"Кто-то уверенно заявляет, что автобус уже уехал, но расписание ещё никто не проверил.","beobachten":"Ты молча смотришь из окна, как птица строит гнездо, и замечаешь каждую веточку.","berücksichtigen":"Представь список условий: прежде чем решить, ты ставишь галочку возле каждого, включая последнее.","beschließen":"Совещание заканчивается общим решением. Связка для памяти: einen Plan beschließen.","beweisen":"Детектив кладёт на стол улику: теперь утверждение можно доказать.","bewerten":"После собеседования комиссия отмечает баллы по каждому пункту.","darstellen":"На графике сложные цифры превращаются в понятные линии: etwas grafisch darstellen.","durchführen":"План больше не лежит на бумаге: команда выполняет его шаг за шагом, от начала до конца.","durchhalten":"Ты устал на последнем километре, но не останавливаешься и добегаешь до финиша.","erfüllen":"Мысленно заполняй пустые клетки списка требований: когда все отмечены, условия выполнены.","feststellen":"После проверки термометра ты можешь точно установить, какая температура.","genehmigen":"На заявлении появляется зелёный штамп «Одобрено»: ведомство разрешило то, о чём просили.","gelingen":"Пирог наконец получился. Запомни фразу: „Der Kuchen ist mir gelungen.“","gewährleisten":"Представь ремень безопасности: система обеспечивает защиту, а не просто обещает её.","missverstehen":"Два человека говорят об одном времени, но один приходит утром, второй вечером: они поняли друг друга неверно.","nachweisen":"Ты не просто говоришь, что закончил курс, а показываешь сертификат как подтверждение.","übernehmen":"Коллега передаёт тебе папку с задачей, и ты берёшь её вместе с ответственностью.","überzeugen":"У собеседника были сомнения, но после твоих аргументов он кивает и меняет мнение.","vermeiden":"На тротуаре лужа. Ты заранее делаешь шаг в сторону и обходишь её.","verschieben":"На календаре передвинь карточку встречи со среды на пятницу. schieben — двигать.","versäumen":"Автобус уже тронулся, а ты только подошёл к остановке: момент упущен.","vorschlagen":"На встрече ты кладёшь свой вариант перед остальными, чтобы они его обсудили.","zustimmen":"На чужую идею собеседник отвечает кивком и говорит: „Da stimme ich dir zu.“","zweifeln":"Представь две двери и человека, который стоит между ними и не уверен, куда идти.","die Voraussetzung":"Представь турникет, который откроется только с билетом: билет — необходимое условие.","die Verantwortung":"Представь, что ключи от всего офиса доверили тебе: теперь отвечать за них будешь ты.","die Abrechnung":"В конце месяца представь лист с колонками «начислено», «удержано», «итого».","der Absender":"На конверте ищи адрес того, кто отправил письмо. senden — отправлять.","der Abstand":"Между двумя машинами оставляют свободный отрезок дороги — это дистанция.","die Ahnung":"В ответ на сложный вопрос представь пожатие плеч: „Keine Ahnung!“ — «Без понятия!»","die Akte":"На столе лежит папка с документами по одному делу: всё собрано под одним номером.","die Aktivität":"Пустой календарь заполняется делами: Sport, Treffen, Kurs. Каждая запись — отдельная активность.","der Alltag":"Представь привычную цепочку: будильник, по дороге кофе, работа — и так каждый Tag.","die Alternative":"Одна дорога закрыта, но на карте виден второй маршрут — это альтернатива.","das Amt":"Перед глазами табло с номерками и окна приёма: ты пришёл в ведомство.","die Entscheidung":"На развилке ты перестаёшь взвешивать обе дороги и выбираешь одну.","die Erfahrung":"Представь мастера, который сразу слышит, что не так с двигателем: ему помогает опыт.","die Frist":"Обведи в календаре последний допустимый день. После него документы могут не принять.","die Gelegenheit":"Автобус на остановке держит двери открытыми несколько секунд: это возможность, которой стоит воспользоваться.","die Gewohnheit":"Рука автоматически тянется к чашке в одно и то же время каждое утро.","die Unterstützung":"Представь, как второй человек подставляет руку под тяжёлую коробку и помогает тебе нести её.","die Versicherung":"Мысленно положи под машину «страховочную подушку»: случилась авария — страховая покрывает расходы по договору.","die Verbesserung":"После тренировки два результата на табло: вчера — 5, сегодня — 8. Это улучшение.","abhängig":"Представь палатку, которую можно поставить, только если нет дождя: план зависит от погоды.","auffällig":"Один яркий зонтик среди чёрных заметен издалека.","begeistert":"Человек выходит с концерта, улыбается и сразу рассказывает всем, как здорово было.","entschlossen":"Человек уже надел куртку, взял ключи и идёт к двери: он решил и больше не колеблется.","erforderlich":"В онлайн-форме без поля со звёздочкой нельзя идти дальше: эта информация обязательна.","geeignet":"Деталь точно входит в нужное отверстие: она подходит.","notwendig":"Без ключа дверь не открывается: ключ здесь необходим.","überflüssig":"Стакан уже полон, а ты добавляешь ещё воды — она просто выливается через край.","unabhängig":"Одна лампа отключена, а другая всё равно горит: у каждой свой источник питания.","unverbindlich":"Ты попросил цену ремонта, но ничего не подписал и пока не обязан соглашаться.","verfügbar":"Ты нажимаешь на товар, и напротив него горит зелёное «В наличии».","verantwortlich":"Представь табличку с именем на двери: именно этот человек будет отвечать за решение.","zuverlässig":"Человек обещал быть в восемь и приходит ровно в восемь, как точные часы.","zuständig":"В ведомстве тебя направляют в конкретное окно, потому что только оно занимается твоим вопросом.","allerdings":"Ты уже почти согласился, но поднял палец: «Да, однако есть одно условие».","andererseits":"Представь весы: аргумент лежит на одной чаше, а «с другой стороны» — на второй.","anschließend":"Сделал первое дело и сразу пристегнул к нему второе, как звено цепи.","ansonsten":"Ты перечислил одно исключение и обвёл всё остальное: «В остальном всё хорошо».","bereits":"Ты только собираешься постучать, а человек уже открыл дверь.","bisher":"Проведи линию от прошлого до отметки «сейчас»: речь о том, что было до сих пор.","dabei":"Кто-то собирает стол, а ты в этот же момент придерживаешь ножку: помогаешь при этом.","dadurch":"Ты переключился на короткую дорогу и именно благодаря этому сэкономил время.","demnach":"Из двух строк расчёта выводишь третью со знаком «следовательно».","dennoch":"За окном дождь, но человек всё равно берёт зонтик и идёт гулять."};
+const associationMode='B1 · Ассоциации';
+const b1PageSize=36;
+const b1View={q:'',part:'all',page:0};
+const relatedEndings=[
+  ['bescheinigung','Bescheinigung — справка','лист со штампом, который подтверждает факт'],
+  ['bescheide','Bescheid — официальное решение','письмо с решением из ведомства'],
+  ['antrag','Antrag — заявление','бланк с полем для подписи'],
+  ['nachweis','Nachweis — подтверждение','документ, который можно предъявить как доказательство'],
+  ['erlaubnis','Erlaubnis — разрешение','разрешающий документ с подписью'],
+  ['vertrag','Vertrag — договор','две подписи под одним документом'],
+  ['versicherung','Versicherung — страхование','полис, который достают при страховом случае'],
+  ['rechnung','Rechnung — счёт','лист с суммой в нижней строке'],
+  ['angebot','Angebot — предложение','конверт или ценник с условиями'],
+  ['arbeit','Arbeit — работа','рабочее место и задачу, которую нужно выполнить'],
+  ['bildung','Bildung — образование','учебный класс и свидетельство об обучении'],
+  ['prüfung','Prüfung — проверка или экзамен','лист заданий на столе экзаменатора'],
+  ['bereich','Bereich — область','очерченный на схеме участок'],
+  ['kosten','Kosten — расходы','ценник или сумму в счёте'],
+  ['schutz','Schutz — защита','щит, закрывающий от опасности'],
+  ['verkehr','Verkehr — движение, транспорт','поток машин на перекрёстке'],
+  ['stelle','Stelle — место или учреждение','отмеченное место на карте или рабочее кресло'],
+  ['mittel','Mittel — средство','инструмент, который помогает достичь цели'],
+  ['recht','Recht — право','правило, дающее человеку возможность действовать'],
+  ['plan','Plan — план','расписание на доске'],
+  ['brief','Brief — письмо','подписанный конверт'],
+  ['geld','Geld — деньги','купюры, отложенные в отдельный конверт'],
+  ['zeit','Zeit — время','циферблат с выделенным отрезком'],
+];
+const themes=[
+  [/работ|должност|професс|сотрудник|карьер|служащ|занятост|обязанност|зарплат|начальник/i,'На работе','Представь рабочее место и тот момент, когда понадобится это слово. Кто что делает или за что отвечает?'],
+  [/заявлен|ведомств|закон|документ|договор|срок|разрешен|печат|регистрац|официальн|инстанц|суд|отказ/i,'В ведомстве','Представь окно приёма и папку на стойке. Какой документ или шаг ты свяжешь с этим словом?'],
+  [/счёт|счет|банк|денег|доход|оплат|стоимост|платёж|платеж|цен[аыуе]|долг|бюджет|расход|купить|торгов/i,'Деньги и покупки','Представь чек, кассу или выписку. Представь, что изменилось между суммой «до» и «после».'],
+  [/врач|болезн|здоров|лечен|боль|медицин|травм|симптом|организм|операц/i,'На приёме','Представь приём у врача и деталь, по которой ты узнаешь это значение: жалобу, действие или результат.'],
+  [/поезд|транспорт|машин|движен|дорог|ехать|вожд|маршрут|поездк|путешест|перевоз|двигат/i,'В дороге','Представь путь от двери до пункта назначения. В какой точке маршрута будет происходить то, что обозначает слово?'],
+  [/учеб|учёб|обуч|экзамен|знани|упражнен|исследов|образова|задач|вопрос|ответ/i,'На занятии','Представь доску и тетрадь. Нарисуй в воображении один значок, по которому вспомнишь это значение.'],
+  [/страх|сомнен|радост|чувств|доволь|настроен|удивл|беспокой|расстро|надежд|волнен|груст/i,'Эмоция','Представь лицо человека в начале и в конце сцены. Какое выражение лица подскажет значение?'],
+  [/природ|погод|дожд|ветер|эколог|земл|гора|растен|животн|воздух|вод[аыуе]/i,'На улице','Представь это на улице: добавь цвет, звук или движение, которых не было бы у самого слова в тетради.'],
+  [/говор|мнен|общен|спор|доказ|заявля|слуша|бесед|сообщ|предлаг|объяс/i,'В разговоре','Представь двух собеседников. Кто произносит ключевую реплику и что меняется после неё?'],
+];
+function b1Entries(){return words.filter(w=>levelOf(w)==='B1').sort((a,b)=>sortKey(a).localeCompare(sortKey(b),'de'))}
+function wordAssociation(w){
+  if(Object.hasOwn(b1Scenes,w.de))return ['Ассоциация',b1Scenes[w.de]];
+  const stem=sortKey(w).toLowerCase();
+  if(w.type==='Nomen'){
+    const ending=relatedEndings.find(([tail])=>stem.length>tail.length+1&&stem.endsWith(tail));
+    if(ending)return ['Часть слова',`В конце слова знакомая часть: ${ending[1]}. Представь ${ending[2]}, затем добавь к образу то, что отличает значение «${w.ru.split(';')[0].trim()}».`];
+  }
+  if(w.ex?.trim()&&originalRu.has(w.id)||Object.hasOwn(newExamples,w.de)){
+    const [de,ru]=examplePair(w);
+    return ['Сцена из примера',`Представь эту ситуацию: «${ru}» Привяжи к ней фразу «${de}».`];
+  }
+  const theme=themes.find(([pattern])=>pattern.test(w.ru));
+  const hint=theme?[theme[1],theme[2]]:({
+    Verb:['Действие','Представь кадр до действия и после него. Что изменилось? Произнеси немецкий глагол в момент действия.'],
+    Nomen:['Предмет или понятие','Выбери один узнаваемый предмет, который напоминает об этом значении, и мысленно подпиши его немецким словом вместе с артиклем.'],
+    Adjektiv:['Контраст','Представь рядом два предмета или двух людей: один обладает этим качеством, другой — нет. Мысленно подпиши первый.'],
+    Adverb:['Деталь ситуации','Представь обычное действие. Измени одну деталь — когда, как или почему оно происходит — чтобы она передавала это значение.'],
+    Ausdruck:['Короткая сценка','Представь, кому и где ты скажешь эту фразу, и проговори её вслух в этой ситуации.'],
+  }[w.type]||['Образ','Свяжи слово с одним предметом или моментом, который легко представить.']);
+  return ['Подсказка для своего образа',`${hint[0]} · «${w.ru.split(';')[0].trim()}». ${hint[1]}`];
+}
+const normalizeAssociation=s=>s.toLocaleLowerCase().replaceAll('ё','е').replaceAll('ß','ss').normalize('NFD').replace(/\p{M}/gu,'');
+function renderAssociations(panel){
+  panel.innerHTML=`<section class="b1-module" aria-labelledby="b1Title">
+  <p class="b1-kicker">FIRA · СЛОВАРЬ B1</p><h2 id="b1Title">Слова с ассоциациями</h2>
+  <p>Все слова, отмеченные как B1 в FIRA. Представь подсказку, а затем произнеси слово вслух.</p>
+  <div class="b1-controls"><input id="b1Search" aria-label="Поиск по словам B1" placeholder="Поиск на немецком или русском…">
+  <select id="b1Part" aria-label="Часть речи B1">${quizParts.map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div>
+  <p id="b1Count" aria-live="polite"></p><div id="b1Cards" class="b1-grid"></div><div id="b1Pages" class="actions"></div></section>`;
+  const search=$('b1Search'), part=$('b1Part');
+  search.value=b1View.q;part.value=b1View.part;
+  search.oninput=()=>{b1View.q=search.value;b1View.page=0;fillAssociations()};
+  part.onchange=()=>{b1View.part=part.value;b1View.page=0;fillAssociations()};
+  fillAssociations();
+}
+function fillAssociations(){
+  const query=normalizeAssociation(b1View.q.trim());
+  const list=b1Entries().filter(w=>(b1View.part==='all'||w.type===b1View.part)&&normalizeAssociation(w.de+' '+w.ru).includes(query));
+  const pages=Math.max(1,Math.ceil(list.length/b1PageSize));b1View.page=Math.min(b1View.page,pages-1);
+  const start=b1View.page*b1PageSize,shown=list.slice(start,start+b1PageSize);
+  $('b1Count').textContent=list.length?`Показано ${start+1}–${start+shown.length} из ${list.length}`:'Ничего не найдено. Попробуй другой запрос.';
+  const cards=$('b1Cards');
+  cards.innerHTML=shown.map((w,i)=>{
+    const [label,hint]=wordAssociation(w);
+    return `<article class="b1-card"><div class="b1-head"><h3 lang="de">${esc(w.de)}</h3><button data-b1-audio="${i}" aria-label="Озвучить: ${esc(w.de)}">🔊</button></div>
+    <p class="b1-translation">${esc(w.ru.replaceAll(';',', '))} <span class="tag">${esc(w.type)}</span></p>
+    <small>${esc(label)}</small><p class="b1-hint">${esc(hint)}</p></article>`;
+  }).join('');
+  cards.querySelectorAll('[data-b1-audio]').forEach(button=>button.onclick=()=>speak(shown[Number(button.dataset.b1Audio)]));
+  $('b1Pages').innerHTML=pages>1?`<button id="b1Prev" ${b1View.page===0?'disabled':''}>← Назад</button><span>Страница ${b1View.page+1} из ${pages}</span><button id="b1Next" ${b1View.page===pages-1?'disabled':''}>Далее →</button>`:'';
+  if(pages>1){
+    const turn=step=>{b1View.page+=step;fillAssociations();$('b1Title').scrollIntoView?.({block:'start'});const button=$(step===1?'b1Next':'b1Prev');if(button&&!button.disabled)button.focus({preventScroll:true});else $('b1Search').focus({preventScroll:true})};
+    $('b1Prev').onclick=()=>turn(-1);$('b1Next').onclick=()=>turn(1);
+  }
+}
+
+const examPhrases=[{"topic":"plan","de":"Wir können … / Können wir …?","ru":"Мы можем… / Можем ли мы…?","example":"Wir können uns am Samstag treffen.","exampleRu":"Мы можем встретиться в субботу.","goethe":4,"telc":12},{"topic":"opinion","de":"Ich glaube, …","ru":"Я думаю… / Мне кажется…","example":"Ich glaube, dass das die einfachste Lösung ist.","exampleRu":"Я думаю, что это самое простое решение.","goethe":7,"telc":7},{"topic":"intro","de":"Ich heiße …","ru":"Меня зовут…","example":"Ich heiße Samira und wohne in Halle.","exampleRu":"Меня зовут Самира, и я живу в Галле.","goethe":2,"telc":2},{"topic":"intro","de":"Ich komme aus …","ru":"Я из…","example":"Ich komme aus der Ukraine, aber jetzt wohne ich in Deutschland.","exampleRu":"Я из Украины, но сейчас живу в Германии.","goethe":2,"telc":2},{"topic":"plan","de":"Wir müssen … / Müssen wir …?","ru":"Нам нужно… / Нужно ли нам…?","example":"Wir müssen noch einen Termin finden.","exampleRu":"Нам ещё нужно подобрать время встречи.","goethe":0,"telc":4},{"topic":"plan","de":"Ich würde …","ru":"Я бы…","example":"Ich würde die Getränke mitbringen.","exampleRu":"Я бы принёс напитки.","goethe":1,"telc":2},{"topic":"opinion","de":"Ich denke, …","ru":"Я думаю…","example":"Ich denke, dass wir genug Zeit haben.","exampleRu":"Я думаю, что у нас достаточно времени.","goethe":1,"telc":1},{"topic":"intro","de":"Ich wohne seit … in …","ru":"Я живу в … уже …","example":"Ich wohne seit zwei Jahren in Naumburg.","exampleRu":"Я живу в Наумбурге уже два года.","goethe":0,"telc":0},{"topic":"intro","de":"Zurzeit arbeite ich als …","ru":"Сейчас я работаю …","example":"Zurzeit arbeite ich als Verkäuferin.","exampleRu":"Сейчас я работаю продавцом.","goethe":0,"telc":0},{"topic":"intro","de":"In meiner Freizeit …","ru":"В свободное время я…","example":"In meiner Freizeit spiele ich gern Tischtennis.","exampleRu":"В свободное время я люблю играть в настольный теннис.","goethe":0,"telc":0},{"topic":"intro","de":"Ich lerne Deutsch, weil …","ru":"Я учу немецкий, потому что…","example":"Ich lerne Deutsch, weil ich hier eine Ausbildung machen möchte.","exampleRu":"Я учу немецкий, потому что хочу здесь получить профессию.","goethe":0,"telc":0},{"topic":"intro","de":"Ich habe schon Erfahrung mit …","ru":"У меня уже есть опыт работы с… / опыт в…","example":"Ich habe schon Erfahrung mit Kunden.","exampleRu":"У меня уже есть опыт работы с клиентами.","goethe":0,"telc":0},{"topic":"opinion","de":"Meiner Meinung nach …","ru":"По моему мнению…","example":"Meiner Meinung nach ist das eine gute Idee.","exampleRu":"По моему мнению, это хорошая идея.","goethe":0,"telc":0},{"topic":"opinion","de":"Für mich ist wichtig, dass …","ru":"Для меня важно, чтобы…","example":"Für mich ist wichtig, dass alle mitmachen können.","exampleRu":"Для меня важно, чтобы все могли участвовать.","goethe":0,"telc":0},{"topic":"opinion","de":"Ein Vorteil ist, dass …","ru":"Преимущество в том, что…","example":"Ein Vorteil ist, dass man von zu Hause aus lernen kann.","exampleRu":"Преимущество в том, что можно учиться из дома.","goethe":0,"telc":0},{"topic":"opinion","de":"Ein Nachteil ist, dass …","ru":"Недостаток в том, что…","example":"Ein Nachteil ist, dass der Kurs ziemlich teuer ist.","exampleRu":"Недостаток в том, что курс довольно дорогой.","goethe":0,"telc":0},{"topic":"opinion","de":"Einerseits …, andererseits …","ru":"С одной стороны…, с другой стороны…","example":"Einerseits ist die Wohnung günstig, andererseits liegt sie weit vom Bahnhof entfernt.","exampleRu":"С одной стороны, квартира недорогая, с другой — она далеко от вокзала.","goethe":0,"telc":0},{"topic":"opinion","de":"Zum Beispiel …","ru":"Например…","example":"Man kann zum Beispiel mit Freunden Deutsch üben.","exampleRu":"Например, можно практиковать немецкий с друзьями.","goethe":0,"telc":0},{"topic":"opinion","de":"Bei mir war es so, dass …","ru":"У меня было так, что…","example":"Bei mir war es so, dass ich am Anfang kaum etwas verstanden habe.","exampleRu":"У меня поначалу было так, что я почти ничего не понимал.","goethe":0,"telc":0},{"topic":"opinion","de":"Das liegt daran, dass …","ru":"Причина в том, что…","example":"Das liegt daran, dass ich abends länger arbeiten muss.","exampleRu":"Дело в том, что вечером мне приходится работать допоздна.","goethe":0,"telc":0},{"topic":"plan","de":"Wie wäre es, wenn wir …?","ru":"Как насчёт того, чтобы…?","example":"Wie wäre es, wenn wir uns am Bahnhof treffen?","exampleRu":"Как насчёт того, чтобы встретиться у вокзала?","goethe":0,"telc":0},{"topic":"plan","de":"Ich schlage vor, dass wir …","ru":"Я предлагаю, чтобы мы…","example":"Ich schlage vor, dass wir die Aufgaben aufteilen.","exampleRu":"Я предлагаю распределить задачи.","goethe":0,"telc":0},{"topic":"plan","de":"Wann passt es dir?","ru":"Когда тебе удобно?","example":"Wann passt es dir am Samstag?","exampleRu":"Когда тебе удобно в субботу?","goethe":0,"telc":0},{"topic":"plan","de":"Ich kümmere mich um …","ru":"Я займусь…","example":"Ich kümmere mich um die Einladungen.","exampleRu":"Я займусь приглашениями.","goethe":0,"telc":0},{"topic":"plan","de":"Kannst du … übernehmen?","ru":"Можешь взять на себя…?","example":"Kannst du den Einkauf übernehmen?","exampleRu":"Можешь взять на себя покупки?","goethe":0,"telc":0},{"topic":"plan","de":"Dann machen wir es so: …","ru":"Тогда договорились: …","example":"Dann machen wir es so: Du bringst die Getränke mit, und ich bringe das Essen mit.","exampleRu":"Тогда договорились: ты принесёшь напитки, а я — еду.","goethe":0,"telc":0},{"topic":"plan","de":"Falls …, können wir …","ru":"Если вдруг…, мы можем…","example":"Falls es regnet, können wir uns drinnen treffen.","exampleRu":"Если пойдёт дождь, мы можем встретиться в помещении.","goethe":0,"telc":0},{"topic":"react","de":"Was meinst du dazu?","ru":"Что ты об этом думаешь?","example":"Wir könnten später anfangen. Was meinst du dazu?","exampleRu":"Мы могли бы начать позже. Что ты об этом думаешь?","goethe":0,"telc":0},{"topic":"react","de":"Da stimme ich dir zu.","ru":"Тут я с тобой согласен.","example":"Da stimme ich dir zu. Mit dem Zug ist es einfacher.","exampleRu":"Тут я с тобой согласен. На поезде проще.","goethe":0,"telc":0},{"topic":"react","de":"Das sehe ich etwas anders.","ru":"Я смотрю на это немного иначе.","example":"Das sehe ich etwas anders. Für mich ist die Zeit wichtiger als der Preis.","exampleRu":"Я смотрю на это немного иначе. Для меня время важнее цены.","goethe":0,"telc":0},{"topic":"react","de":"Das klingt gut, aber …","ru":"Звучит хорошо, но…","example":"Das klingt gut, aber um acht Uhr kann ich noch nicht.","exampleRu":"Звучит хорошо, но в восемь я ещё не могу.","goethe":0,"telc":0},{"topic":"react","de":"Könnten Sie das bitte wiederholen?","ru":"Не могли бы вы повторить?","example":"Entschuldigung, könnten Sie das bitte wiederholen?","exampleRu":"Извините, не могли бы вы повторить?","goethe":0,"telc":0},{"topic":"react","de":"Habe ich dich richtig verstanden?","ru":"Я правильно тебя понял?","example":"Habe ich dich richtig verstanden? Wir treffen uns erst um sechs?","exampleRu":"Я правильно тебя понял? Мы встречаемся только в шесть?","goethe":0,"telc":0},{"topic":"react","de":"Ich habe noch eine Frage zu …","ru":"У меня ещё есть вопрос о…","example":"Ich habe noch eine Frage zu deinem Vorschlag.","exampleRu":"У меня ещё есть вопрос по твоему предложению.","goethe":0,"telc":0},{"topic":"presentation","de":"Heute möchte ich über … sprechen.","ru":"Сегодня я хочу поговорить о…","example":"Heute möchte ich über Sport im Alltag sprechen.","exampleRu":"Сегодня я хочу поговорить о спорте в повседневной жизни.","goethe":0,"telc":0},{"topic":"presentation","de":"Zuerst …, dann …","ru":"Сначала…, затем…","example":"Zuerst erzähle ich von meiner Erfahrung, dann nenne ich zwei Vorteile.","exampleRu":"Сначала я расскажу о своём опыте, затем назову два преимущества.","goethe":0,"telc":0},{"topic":"presentation","de":"In meinem Heimatland …","ru":"В моей родной стране…","example":"In meinem Heimatland fahren viele Menschen mit dem Bus zur Arbeit.","exampleRu":"В моей родной стране многие ездят на работу на автобусе.","goethe":0,"telc":0},{"topic":"presentation","de":"Jetzt komme ich zu …","ru":"Теперь я перехожу к…","example":"Jetzt komme ich zu den Vor- und Nachteilen.","exampleRu":"Теперь я перехожу к преимуществам и недостаткам.","goethe":0,"telc":0},{"topic":"presentation","de":"Zum Schluss möchte ich sagen, dass …","ru":"В заключение я хочу сказать, что…","example":"Zum Schluss möchte ich sagen, dass Bewegung für mich wichtig ist.","exampleRu":"В заключение я хочу сказать, что для меня важно двигаться.","goethe":0,"telc":0},{"topic":"presentation","de":"Vielen Dank fürs Zuhören.","ru":"Большое спасибо за внимание.","example":"Das war meine Präsentation. Vielen Dank fürs Zuhören.","exampleRu":"На этом моя презентация закончена. Большое спасибо за внимание.","goethe":0,"telc":0},{"topic":"photo","de":"Auf dem Bild sehe ich …","ru":"На картинке я вижу…","example":"Auf dem Bild sehe ich eine Familie beim Abendessen.","exampleRu":"На картинке я вижу семью за ужином.","goethe":0,"telc":0},{"topic":"photo","de":"Im Vordergrund …","ru":"На переднем плане…","example":"Im Vordergrund steht ein großer Tisch.","exampleRu":"На переднем плане стоит большой стол.","goethe":0,"telc":0},{"topic":"photo","de":"Im Hintergrund kann man … sehen.","ru":"На заднем плане видно…","example":"Im Hintergrund kann man einen Garten sehen.","exampleRu":"На заднем плане видно сад.","goethe":0,"telc":0},{"topic":"photo","de":"Es sieht so aus, als ob …","ru":"Похоже, будто…","example":"Es sieht so aus, als ob die Leute auf den Bus warten.","exampleRu":"Похоже, люди ждут автобус.","goethe":0,"telc":0}];
+const examMode='B1 · Фразы для экзамена';
+const examTopics={
+  intro:'Знакомство',
+  opinion:'Мнение и аргументы',
+  plan:'Совместное планирование',
+  react:'Реакция и уточнения',
+  presentation:'Презентация',
+  photo:'Описание картинки',
+};
+const examView={topic:'all',source:'all',query:''};
+const observedExamPhrase=p=>p.goethe+p.telc>0;
+function examSelection(){
+  const query=normalizeAssociation(examView.query.trim());
+  return examPhrases.filter(p=>
+    (examView.topic==='all'||p.topic===examView.topic)&&
+    (examView.source==='all'||(examView.source==='observed')===observedExamPhrase(p))&&
+    normalizeAssociation([p.de,p.ru,p.example,p.exampleRu].join(' ')).includes(query));
+}
+function renderExamPhrases(panel){
+  panel.innerHTML=`<section class="b1-module exam-module" aria-labelledby="examTitle">
+    <p class="b1-kicker">FIRA · УСТНАЯ ЧАСТЬ B1</p><h2 id="examTitle">Фразы для экзамена</h2>
+    <p>Выбери часть экзамена, послушай пример и повтори фразу со своими деталями.</p>
+    <div class="b1-controls">
+      <input id="examSearch" type="search" aria-label="Поиск экзаменационных фраз" placeholder="Поиск на немецком или русском…">
+      <select id="examTopic" aria-label="Часть экзамена"><option value="all">Все части</option>${Object.entries(examTopics).map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('')}</select>
+      <select id="examSource" aria-label="Подборка фраз"><option value="all">Все фразы</option><option value="observed">Повторялись в записях</option><option value="practice">Учебная подборка</option></select>
+    </div>
+    <p class="exam-method">Пометка «Повторялась в записях» основана на двух расшифровках Goethe и telc. Это не статистика по всем экзаменам. Примеры в карточках составлены для тренировки.</p>
+    <p id="examCount" aria-live="polite"></p><div id="examCards" class="b1-grid"></div>
+  </section>`;
+  const search=$('examSearch'),topic=$('examTopic'),source=$('examSource');
+  search.value=examView.query;topic.value=examView.topic;source.value=examView.source;
+  search.oninput=()=>{examView.query=search.value;fillExamPhrases()};
+  topic.onchange=()=>{examView.topic=topic.value;fillExamPhrases()};
+  source.onchange=()=>{examView.source=source.value;fillExamPhrases()};
+  fillExamPhrases();
+}
+function fillExamPhrases(){
+  const list=examSelection();
+  $('examCount').textContent=list.length?`Найдено: ${list.length} из ${examPhrases.length}`:'Ничего не найдено. Попробуй изменить фильтр или поиск.';
+  $('examCards').innerHTML=list.map((p,i)=>`<article class="b1-card exam-card">
+    <div class="exam-tags"><span class="tag">${esc(examTopics[p.topic])}</span><span class="${observedExamPhrase(p)?'exam-observed':'exam-method'}">${observedExamPhrase(p)?'Повторялась в записях':'Учебная подборка'}</span></div>
+    <h3 lang="de">${esc(p.de)}</h3><p class="b1-translation" lang="ru">${esc(p.ru)}</p>
+    <div class="example-pair exam-example"><small>Пример</small><p lang="de">${esc(p.example)}</p><p class="translation" lang="ru">${esc(p.exampleRu)}</p>
+    <button id="examAudio${i}" type="button" aria-label="Озвучить пример: ${esc(p.example)}">🔊 Озвучить пример</button></div>
+  </article>`).join('');
+  list.forEach((p,i)=>{$('examAudio'+i).onclick=()=>speak({de:p.example})});
+}
+
+['part','filter','wordLevel','wordOrder','quizTime'].forEach(id=>$(id).onchange=reset);
+$('search').oninput=reset;
+reset();
+
+let installEvent; const help=document.getElementById('installHelp');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e});
+window.addEventListener('appinstalled',()=>{installEvent=null;help.hidden=true;document.getElementById('installApp').hidden=true});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('installApp').hidden=true;
+document.getElementById('installApp').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;return}help.hidden=!help.hidden;help.textContent=location.protocol==='file:'?'Для установки откройте приложение по HTTPS после публикации.':'iPhone: Safari → Поделиться → На экран «Домой». Android: меню Chrome → Установить приложение / Добавить на главный экран. Компьютер: меню браузера → Установить приложение (если поддерживается).'};
+if('serviceWorker' in navigator && location.protocol!=='file:' && !location.pathname.endsWith('/FIRA_Noir_Gold_B1_Exam.html'))navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline cache unavailable',e));
+document.getElementById('exportProgress').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='fira-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+document.getElementById('importProgress').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!['known','fav','wrong','custom'].every(k=>Array.isArray(x[k]))||!['known','fav','wrong'].every(k=>x[k].every(v=>typeof v==='string'))||!x.custom.every(w=>w&&['id','de','ru','type','ex'].every(k=>typeof w[k]==='string')&&/^c[0-9]+$/.test(w.id)))throw Error();if(confirm('Заменить текущий прогресс данными из файла?')){state={known:x.known,fav:x.fav,wrong:x.wrong,custom:x.custom};words=[...base,...state.custom];save();reset()}}catch(e){alert('Не удалось импортировать файл прогресса.')}finally{document.getElementById('importFile').value=''}};
+</script></body></html>
