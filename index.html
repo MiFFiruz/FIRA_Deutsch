@@ -1,0 +1,1505 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WortStudio B1 — 1500</title><style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#080b13;--panel:#0e141d;--line:#252c37;--muted:#a1a8b3;--accent:#e39279;--blue:#77a9ff}body{margin:0;background:var(--bg);color:#e9edf4;font:15px system-ui,-apple-system,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:238px;background:linear-gradient(145deg,#172231,#0c131d 35%);border-right:1px solid var(--line);padding:24px 14px;overflow:auto}.brand{font-size:25px;font-weight:650;margin:0 10px 30px}.brand span{color:var(--accent)}aside small{display:block;margin:24px 12px 10px;color:var(--muted)}aside button{display:block;width:100%;text-align:left;margin:5px 0;border:0;background:transparent;padding:14px 16px}aside button:hover{background:#202936}aside button.active{background:var(--accent);color:#11141a}main{margin-left:238px;padding:35px clamp(20px,5vw,95px);max-width:1800px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}h1{font-size:clamp(25px,3vw,39px);color:var(--accent);margin:0 0 12px;letter-spacing:-1px}h2{font-weight:600}small,.muted{color:var(--muted)}.subtitle{font-size:19px;color:var(--muted);margin:0 0 18px}.level{background:#e8cf71;color:#171717;border-radius:20px;padding:4px 10px;font-weight:700;font-size:12px}.meta{display:flex;gap:12px;align-items:center;color:var(--muted)}button,input,select{font:inherit;color:inherit;background:#1e2530;border:1px solid #2a323e;border-radius:24px;padding:11px 16px}button{cursor:pointer}button:hover{filter:brightness(1.2)}button.primary{background:var(--accent);color:#101219;border-color:transparent;font-weight:600}.topactions,.actions,#filters{display:flex;gap:10px;flex-wrap:wrap}#filters{margin:24px 0 16px}#search{width:350px;max-width:100%}#panel{margin:0 0 22px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:24px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:720px;text-align:left}th{background:#1b222d;color:var(--muted);font-size:12px;font-weight:500;padding:14px 22px}td{padding:18px 22px;border-top:1px solid var(--line)}td:first-child{width:25%}td:nth-child(2){width:34%}tr:hover td{background:#252c36}.translation{color:#b0b7c2}.tag{display:inline-block;background:#352b2e;color:#edaa96;border-radius:20px;padding:4px 10px;font-size:12px}.rowactions{white-space:nowrap}.rowactions button,.audio{background:none;border:0;color:#e6a18d;padding:5px}.rowactions .favorite{color:var(--blue)}.audio{font-size:13px}#study,#add{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:35px;max-width:800px;margin:auto}#study{text-align:center}#word{font-size:38px;font-weight:650;margin:25px 0}#options button{display:block;width:100%;margin:9px 0;text-align:left}#feedback{min-height:24px}.good{color:#70d5a0}.bad{color:#ff9292}progress{width:100%;height:7px;accent-color:var(--accent)}.stats{margin:22px 0;color:var(--muted);font-size:13px}dialog{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:24px;padding:28px;width:min(480px,90vw)}dialog::backdrop{background:#0009}hr{border:0;border-top:1px solid var(--line)}.empty{padding:24px}#add input{width:100%}button:disabled{opacity:.55;cursor:default}@media(max-width:850px){aside{position:static;width:auto;padding:12px}aside .brand{margin:4px 8px}aside small{display:none}#nav{display:flex;overflow:auto;gap:4px}aside button{width:auto;white-space:nowrap;padding:9px 12px}main{margin:0;padding:20px 14px}td,th{padding:12px}#study{padding:20px}}
+</style></head><body><aside><div class="brand"><span>◈</span> WortStudio</div><small>НЕМЕЦКИЙ ЯЗЫК · B1</small><nav id="nav"></nav><small>МОЙ СЛОВАРЬ</small><button onclick="selectList('fav')">☆ Избранное</button><button onclick="selectList('wrong')">↻ Повторить ошибки</button><button onclick="selectList('all')">▤ Все слова</button></aside><main><header><div><h1>Немецкие слова B1</h1><p class="subtitle">Словарь для подготовки к B1 · включая базовую лексику A1–A2</p><div class="meta"><span class="level">B1</span><span id="count"></span></div></div><div class="topactions"><button class="primary" onclick="go('Карточки')">◇ Режим изучения</button><button onclick="go('Тест')">▣ Начать викторину</button></div></header><div id="filters"><input id="search" placeholder="⌕ Поиск слов…"><select id="part"><option value="all">Все части речи</option><option>Verb</option><option>Nomen</option><option>Adjektiv</option><option>Ausdruck</option></select><select id="filter"><option value="all">Все слова</option><option value="fav">Избранное</option><option value="wrong">Ошибки</option><option value="new">Не выучено</option></select></div><section id="panel"></section><div class="stats"><div id="stats"></div><progress id="progress"></progress><p>Прогресс хранится в браузере. Озвучивание зависит от голосов устройства.</p></div></main><dialog id="detail"><form method="dialog" style="text-align:right"><button aria-label="Закрыть">✕</button></form><div id="detailBody"></div></dialog><script>function go(m){mode=m;reset()}function selectList(f){$('filter').value=f;$('part').value='all';$('search').value='';go('Словарь')}
+
+const raw=`ablehnen|отклонять;отказываться|Verb|Er lehnt das Angebot ab.
+die Voraussetzung|условие;предпосылка|Nomen|Deutschkenntnisse sind eine wichtige Voraussetzung.
+zuverlässig|надёжный;надежный|Adjektiv|Sie ist sehr zuverlässig.
+sich bewerben|подавать заявление;откликаться на вакансию|Verb|Ich bewerbe mich um eine Stelle.
+die Erfahrung|опыт|Nomen|Ich habe viel Erfahrung.
+vereinbaren|договариваться;согласовывать|Verb|Wir vereinbaren einen Termin.
+die Entscheidung|решение|Nomen|Das ist eine schwierige Entscheidung.
+vermeiden|избегать|Verb|Wir möchten Fehler vermeiden.
+notwendig|необходимый|Adjektiv|Eine Anmeldung ist notwendig.
+die Unterstützung|поддержка|Nomen|Vielen Dank für Ihre Unterstützung.
+beantragen|подавать заявление;запрашивать|Verb|Sie beantragt einen Zuschuss.
+die Bewerbung|заявление о приёме на работу;отклик на вакансию|Nomen|Ich schreibe eine Bewerbung.
+die Frist|срок|Nomen|Bitte beachten Sie die Frist.
+zuständig|ответственный;компетентный|Adjektiv|Wer ist dafür zuständig?
+erledigen|выполнять;улаживать|Verb|Ich muss noch etwas erledigen.
+die Gelegenheit|возможность;случай|Nomen|Nutze diese Gelegenheit.
+vergleichen|сравнивать|Verb|Wir vergleichen die Preise.
+die Veränderung|изменение|Nomen|Die Veränderung ist deutlich.
+abhängig|зависимый|Adjektiv|Das ist vom Wetter abhängig.
+sich entscheiden|решаться;принимать решение|Verb|Ich muss mich entscheiden.
+die Ausbildung|профессиональное обучение|Nomen|Er macht eine Ausbildung.
+die Beschäftigung|занятость;работа|Nomen|Sie sucht eine Beschäftigung.
+die Unterkunft|жильё;жилье|Nomen|Wir suchen eine Unterkunft.
+die Beschwerde|жалоба|Nomen|Er schreibt eine Beschwerde.
+empfehlen|рекомендовать|Verb|Ich kann den Kurs empfehlen.
+erreichen|достигать;дозваниваться|Verb|Wie kann ich Sie erreichen?
+verschieben|переносить|Verb|Wir müssen den Termin verschieben.
+bestätigen|подтверждать|Verb|Bitte bestätigen Sie den Termin.
+die Versicherung|страховка;страхование|Nomen|Die Versicherung übernimmt die Kosten.
+die Verantwortung|ответственность|Nomen|Sie übernimmt die Verantwortung.
+verfügbar|доступный|Adjektiv|Der Artikel ist verfügbar.
+regelmäßig|регулярно;регулярный|Adjektiv|Er trainiert regelmäßig.
+die Verbesserung|улучшение|Nomen|Wir sehen eine Verbesserung.
+die Ursache|причина|Nomen|Die Ursache ist unbekannt.
+die Folge|последствие|Nomen|Das ist eine Folge des Unfalls.
+sich kümmern|заботиться|Verb|Ich kümmere mich um die Kinder.
+beitragen|способствовать;вносить вклад|Verb|Alle können dazu beitragen.
+die Gewohnheit|привычка|Nomen|Das ist eine alte Gewohnheit.
+übernehmen|брать на себя;перенимать|Verb|Ich übernehme diese Aufgabe.
+die Voraussetzung erfüllen|выполнять условие;соответствовать требованиям|Ausdruck|Sie erfüllt die Voraussetzungen.
+ abbrechen|прерывать;отменять|Verb|Sie bricht den Kurs ab.
+abbuchen|списывать со счёта|Verb|Die Bank bucht den Betrag ab.
+abdecken|накрывать;покрывать|Verb|Die Versicherung deckt die Kosten ab.
+abdrehen|закрывать;откручивать|Verb|Dreh bitte das Wasser ab.
+abfragen|опрашивать;проверять знания|Verb|Die Lehrerin fragt die Vokabeln ab.
+ablaufen|истекать;проходить|Verb|Der Vertrag läuft morgen ab.
+ablegen|сдавать экзамен;снимать|Verb|Sie legt die Prüfung ab.
+abfahren|отправляться|Verb|
+abgeben|сдавать;отдавать|Verb|
+abholen|забирать|Verb|
+abmelden|снимать с регистрации|Verb|
+abnehmen|худеть;снимать|Verb|
+abschaffen|отменять|Verb|
+abschließen|заканчивать;заключать|Verb|
+abschreiben|переписывать|Verb|
+absagen|отменять|Verb|
+abstellen|выключать;ставить|Verb|
+abstimmen|голосовать;согласовывать|Verb|
+abtrocknen|вытирать насухо|Verb|
+abwarten|выжидать|Verb|
+achten|обращать внимание|Verb|
+ändern|изменять|Verb|
+anerkennen|признавать|Verb|
+anfangen|начинать|Verb|
+angeben|указывать|Verb|
+anhalten|останавливаться|Verb|
+ankündigen|объявлять|Verb|
+anmelden|регистрировать|Verb|
+annehmen|принимать;предполагать|Verb|
+anpassen|приспосабливать|Verb|
+anrufen|звонить|Verb|
+anschaffen|приобретать|Verb|
+anschließen|подключать|Verb|
+ansehen|смотреть|Verb|
+ansprechen|обращаться к кому-либо|Verb|
+ansteigen|возрастать|Verb|
+anstellen|нанимать;включать|Verb|
+antworten|отвечать|Verb|
+anwenden|применять|Verb|
+anziehen|надевать;привлекать|Verb|
+arbeiten|работать|Verb|
+auffallen|бросаться в глаза|Verb|
+auffordern|призывать|Verb|
+aufgeben|сдаваться;отправлять|Verb|
+aufhalten|задерживать|Verb|
+aufheben|поднимать;отменять|Verb|
+aufhören|прекращать|Verb|
+aufladen|заряжать|Verb|
+auflösen|растворять;распускать|Verb|
+aufnehmen|принимать;записывать|Verb|
+aufpassen|быть внимательным|Verb|
+aufräumen|убирать|Verb|
+aufschreiben|записывать|Verb|
+aufstehen|вставать|Verb|
+auftreten|выступать;возникать|Verb|
+aufwachen|просыпаться|Verb|
+aufwachsen|вырастать|Verb|
+ausbilden|обучать профессии|Verb|
+ausdrucken|распечатывать|Verb|
+ausfallen|отменяться;выходить из строя|Verb|
+ausfüllen|заполнять|Verb|
+ausgeben|тратить|Verb|
+ausgehen|выходить;исходить|Verb|
+aushalten|выдерживать|Verb|
+ausleihen|брать напрокат;одалживать|Verb|
+ausmachen|выключать;договариваться|Verb|
+ausnutzen|использовать в своих интересах|Verb|
+ausprobieren|пробовать|Verb|
+ausreichen|быть достаточным|Verb|
+ausrichten|передавать;организовывать|Verb|
+ausruhen|отдыхать|Verb|
+ausschalten|выключать|Verb|
+ausschließen|исключать|Verb|
+aussehen|выглядеть|Verb|
+aussprechen|произносить|Verb|
+aussteigen|выходить из транспорта|Verb|
+aussuchen|выбирать|Verb|
+austauschen|обменивать|Verb|
+auswandern|эмигрировать|Verb|
+auswählen|выбирать|Verb|
+ausziehen|снимать одежду;съезжать|Verb|
+backen|печь|Verb|
+baden|купаться|Verb|
+basteln|мастерить|Verb|
+bauen|строить|Verb|
+beachten|учитывать|Verb|
+beantworten|отвечать на вопрос|Verb|
+bearbeiten|обрабатывать|Verb|
+bedanken|благодарить|Verb|
+bedeuten|означать|Verb|
+bedienen|обслуживать;управлять|Verb|
+beeinflussen|влиять|Verb|
+beenden|заканчивать|Verb|
+befinden|находиться|Verb|
+befreien|освобождать|Verb|
+begegnen|встречать|Verb|
+begeistern|восхищать|Verb|
+beginnen|начинать|Verb|
+begleiten|сопровождать|Verb|
+begründen|обосновывать|Verb|
+begrüßen|приветствовать|Verb|
+behalten|оставлять у себя|Verb|
+behandeln|лечить;рассматривать|Verb|
+behaupten|утверждать|Verb|
+behindern|препятствовать|Verb|
+bekanntgeben|объявлять|Verb|
+bekommen|получать|Verb|
+beleidigen|оскорблять|Verb|
+bemerken|замечать|Verb|
+benachrichtigen|уведомлять|Verb|
+benötigen|нуждаться|Verb|
+benutzen|использовать|Verb|
+beobachten|наблюдать|Verb|
+beraten|консультировать|Verb|
+berechnen|вычислять|Verb|
+berichten|сообщать|Verb|
+berücksichtigen|учитывать|Verb|
+beruhigen|успокаивать|Verb|
+beschädigen|повреждать|Verb|
+beschäftigen|занимать;трудоустраивать|Verb|
+beschließen|решать|Verb|
+beschreiben|описывать|Verb|
+besichtigen|осматривать|Verb|
+besorgen|доставать;приобретать|Verb|
+bestehen|сдавать;состоять|Verb|
+bestellen|заказывать|Verb|
+bestrafen|наказывать|Verb|
+besuchen|посещать|Verb|
+beteiligen|привлекать к участию|Verb|
+betonen|подчёркивать|Verb|
+betrachten|рассматривать|Verb|
+betreuen|присматривать;сопровождать|Verb|
+betreffen|касаться|Verb|
+beurteilen|оценивать|Verb|
+bevorzugen|предпочитать|Verb|
+bewahren|сохранять|Verb|
+bewegen|двигать|Verb|
+beweisen|доказывать|Verb|
+bewerten|оценивать|Verb|
+bezahlen|оплачивать|Verb|
+bezeichnen|обозначать|Verb|
+bieten|предлагать|Verb|
+bilden|образовывать|Verb|
+bitten|просить|Verb|
+bleiben|оставаться|Verb|
+blühen|цвести|Verb|
+brauchen|нуждаться|Verb|
+brechen|ломать|Verb|
+brennen|гореть|Verb|
+bringen|приносить|Verb|
+buchen|бронировать|Verb|
+buchstabieren|произносить по буквам|Verb|
+danken|благодарить|Verb|
+darstellen|изображать;представлять|Verb|
+dauern|длиться|Verb|
+decken|покрывать|Verb|
+denken|думать|Verb|
+dienen|служить|Verb|
+diskutieren|обсуждать|Verb|
+drehen|вращать|Verb|
+drohen|угрожать|Verb|
+drucken|печатать|Verb|
+drücken|нажимать|Verb|
+durchführen|проводить|Verb|
+durchhalten|выдерживать|Verb|
+dürfen|иметь разрешение|Verb|
+einbauen|встраивать|Verb|
+einfallen|приходить в голову|Verb|
+einführen|вводить|Verb|
+eingeben|вводить данные|Verb|
+eingehen|поступать;вдаваться|Verb|
+einkaufen|делать покупки|Verb|
+einladen|приглашать|Verb|
+einnehmen|принимать лекарство;занимать|Verb|
+einpacken|упаковывать|Verb|
+einrichten|обустраивать|Verb|
+einschalten|включать|Verb|
+einschlafen|засыпать|Verb|
+einschreiben|записывать;регистрировать|Verb|
+einsetzen|применять;вставлять|Verb|
+einsteigen|садиться в транспорт|Verb|
+einstellen|нанимать;настраивать|Verb|
+eintragen|вписывать|Verb|
+eintreten|входить;наступать|Verb|
+einziehen|въезжать|Verb|
+einzahlen|вносить деньги|Verb|
+empfangen|принимать|Verb|
+empfinden|ощущать|Verb|
+entdecken|обнаруживать|Verb|
+entfernen|удалять|Verb|
+enthalten|содержать|Verb|
+entlassen|увольнять;выписывать|Verb|
+entscheiden|решать|Verb|
+entschuldigen|извинять|Verb|
+entsorgen|утилизировать|Verb|
+entsprechen|соответствовать|Verb|
+entstehen|возникать|Verb|
+enttäuschen|разочаровывать|Verb|
+entwickeln|развивать|Verb|
+entwerfen|проектировать|Verb|
+erfahren|узнавать|Verb|
+erfinden|изобретать|Verb|
+erfüllen|выполнять|Verb|
+ergänzen|дополнять|Verb|
+erhalten|получать;сохранять|Verb|
+erhöhen|повышать|Verb|
+erinnern|напоминать|Verb|
+erkennen|узнавать;распознавать|Verb|
+erklären|объяснять|Verb|
+erlauben|разрешать|Verb|
+erleben|переживать|Verb|
+erleichtern|облегчать|Verb|
+ernähren|питать|Verb|
+eröffnen|открывать|Verb|
+errechnen|вычислять|Verb|
+ersetzen|заменять|Verb|
+erstellen|составлять|Verb|
+erwarten|ожидать|Verb|
+erwähnen|упоминать|Verb|
+erweitern|расширять|Verb|
+erzählen|рассказывать|Verb|
+essen|есть|Verb|
+fahren|ехать|Verb|
+fallen|падать|Verb|
+fangen|ловить|Verb|
+fehlen|отсутствовать|Verb|
+feiern|праздновать|Verb|
+festhalten|удерживать|Verb|
+festlegen|устанавливать|Verb|
+feststellen|устанавливать;констатировать|Verb|
+finden|находить|Verb|
+fliegen|летать|Verb|
+fliehen|убегать|Verb|
+fließen|течь|Verb|
+folgen|следовать|Verb|
+fordern|требовать|Verb|
+fördern|поддерживать|Verb|
+forschen|исследовать|Verb|
+fragen|спрашивать|Verb|
+frieren|мёрзнуть|Verb|
+fühlen|чувствовать|Verb|
+führen|вести|Verb|
+funktionieren|функционировать|Verb|
+füllen|наполнять|Verb|
+geben|давать|Verb|
+gebrauchen|употреблять|Verb|
+gefallen|нравиться|Verb|
+gehen|идти|Verb|
+gehören|принадлежать|Verb|
+gelangen|попадать|Verb|
+gelingen|удаваться|Verb|
+gelten|считаться;действовать|Verb|
+genießen|наслаждаться|Verb|
+genügen|быть достаточным|Verb|
+geraten|попадать в ситуацию|Verb|
+geschehen|происходить|Verb|
+gestalten|оформлять|Verb|
+gewinnen|выигрывать|Verb|
+gewöhnen|приучать|Verb|
+glauben|верить|Verb|
+gleichen|быть похожим|Verb|
+gratulieren|поздравлять|Verb|
+gründen|основывать|Verb|
+handeln|действовать;торговать|Verb|
+hängen|висеть;вешать|Verb|
+heben|поднимать|Verb|
+heilen|лечить|Verb|
+heiraten|жениться;выходить замуж|Verb|
+heißen|называться|Verb|
+helfen|помогать|Verb|
+herstellen|производить|Verb|
+herunterladen|скачивать|Verb|
+hinweisen|указывать|Verb|
+hoffen|надеяться|Verb|
+holen|приносить|Verb|
+hören|слышать|Verb|
+informieren|информировать|Verb|
+installieren|устанавливать|Verb|
+interessieren|интересовать|Verb|
+irren|ошибаться|Verb|
+kämpfen|бороться|Verb|
+kaufen|покупать|Verb|
+kennen|знать|Verb|
+kennenlernen|знакомиться|Verb|
+klagen|жаловаться|Verb|
+klären|выяснять|Verb|
+klappen|получаться|Verb|
+kleben|клеить|Verb|
+klettern|карабкаться|Verb|
+klingeln|звонить|Verb|
+kochen|готовить|Verb|
+kommen|приходить|Verb|
+kontrollieren|проверять|Verb|
+kosten|стоить|Verb|
+kündigen|расторгать договор|Verb|
+lachen|смеяться|Verb|
+laden|загружать|Verb|
+landen|приземляться|Verb|
+lassen|оставлять;позволять|Verb|
+laufen|бежать;ходить|Verb|
+leben|жить|Verb|
+legen|класть|Verb|
+leihen|одалживать|Verb|
+leisten|выполнять;оказывать|Verb|
+leiten|руководить|Verb|
+lernen|учиться|Verb|
+lesen|читать|Verb|
+liefern|доставлять|Verb|
+liegen|лежать|Verb|
+loben|хвалить|Verb|
+lösen|решать|Verb|
+lügen|лгать|Verb|
+malen|рисовать|Verb|
+meinen|полагать|Verb|
+melden|сообщать|Verb|
+merken|замечать;запоминать|Verb|
+messen|измерять|Verb|
+mieten|арендовать|Verb|
+missverstehen|неправильно понимать|Verb|
+mitbringen|приносить с собой|Verb|
+mitmachen|участвовать|Verb|
+mitnehmen|брать с собой|Verb|
+mitteilen|сообщать|Verb|
+mögen|любить;нравиться|Verb|
+müssen|быть должным|Verb|
+nachdenken|размышлять|Verb|
+nachfragen|переспрашивать|Verb|
+nachholen|наверстывать|Verb|
+nachweisen|подтверждать|Verb|
+nähen|шить|Verb|
+nennen|называть|Verb|
+nutzen|использовать|Verb|
+öffnen|открывать|Verb|
+ordnen|упорядочивать|Verb|
+organisieren|организовывать|Verb|
+packen|упаковывать|Verb|
+passen|подходить|Verb|
+passieren|случаться|Verb|
+pflegen|ухаживать|Verb|
+planen|планировать|Verb|
+prüfen|проверять|Verb|
+putzen|чистить|Verb|
+raten|советовать;угадывать|Verb|
+rauchen|курить|Verb|
+reagieren|реагировать|Verb|
+rechnen|считать|Verb|
+reden|говорить|Verb|
+reduzieren|сокращать|Verb|
+regeln|регулировать|Verb|
+reichen|хватать;подавать|Verb|
+reisen|путешествовать|Verb|
+reklamieren|предъявлять претензию|Verb|
+reparieren|ремонтировать|Verb|
+reservieren|бронировать|Verb|
+retten|спасать|Verb|
+riechen|пахнуть|Verb|
+rufen|звать|Verb|
+sagen|говорить|Verb|
+sammeln|собирать|Verb|
+schaffen|справляться;создавать|Verb|
+schalten|переключать|Verb|
+schätzen|ценить;оценивать|Verb|
+schauen|смотреть|Verb|
+scheinen|казаться;светить|Verb|
+schenken|дарить|Verb|
+schicken|посылать|Verb|
+schieben|толкать|Verb|
+schlafen|спать|Verb|
+schlagen|бить|Verb|
+schließen|закрывать|Verb|
+schmecken|быть вкусным|Verb|
+schneiden|резать|Verb|
+schreiben|писать|Verb|
+schützen|защищать|Verb|
+schweigen|молчать|Verb|
+schwimmen|плавать|Verb|
+sehen|видеть|Verb|
+sein|быть|Verb|
+senden|отправлять|Verb|
+senken|снижать|Verb|
+setzen|сажать;ставить|Verb|
+sichern|обеспечивать;сохранять|Verb|
+singen|петь|Verb|
+sinken|снижаться|Verb|
+sitzen|сидеть|Verb|
+sollen|быть должным|Verb|
+sparen|экономить|Verb|
+speichern|сохранять|Verb|
+spielen|играть|Verb|
+sprechen|говорить|Verb|
+springen|прыгать|Verb|
+spüren|ощущать|Verb|
+stattfinden|состояться|Verb|
+stehen|стоять|Verb|
+steigen|подниматься|Verb|
+stellen|ставить|Verb|
+sterben|умирать|Verb|
+stimmen|быть верным;голосовать|Verb|
+stören|мешать|Verb|
+streichen|красить;вычёркивать|Verb|
+streiten|спорить|Verb|
+studieren|учиться в вузе|Verb|
+suchen|искать|Verb|
+tanzen|танцевать|Verb|
+tauschen|обменивать|Verb|
+teilen|делить|Verb|
+teilnehmen|участвовать|Verb|
+telefonieren|разговаривать по телефону|Verb|
+testen|тестировать|Verb|
+tragen|носить|Verb|
+trainieren|тренироваться|Verb|
+träumen|мечтать|Verb|
+trennen|разделять|Verb|
+treffen|встречать|Verb|
+treiben|заниматься;гнать|Verb|
+trinken|пить|Verb|
+trocknen|сушить|Verb|
+tun|делать|Verb|
+üben|упражняться|Verb|
+überprüfen|проверять|Verb|
+überraschen|удивлять|Verb|
+übersetzen|переводить|Verb|
+überweisen|переводить деньги|Verb|
+überzeugen|убеждать|Verb|
+umsteigen|пересаживаться|Verb|
+umtauschen|обменивать|Verb|
+umziehen|переезжать;переодеваться|Verb|
+unterbrechen|прерывать|Verb|
+unterhalten|развлекать;беседовать|Verb|
+unternehmen|предпринимать|Verb|
+unterscheiden|различать|Verb|
+unterschreiben|подписывать|Verb|
+unterstützen|поддерживать|Verb|
+untersuchen|обследовать|Verb|
+verabreden|договариваться о встрече|Verb|
+verbessern|улучшать|Verb|
+verbieten|запрещать|Verb|
+verbinden|соединять|Verb|
+verbrauchen|расходовать|Verb|
+verbringen|проводить время|Verb|
+verdienen|зарабатывать|Verb|
+vergessen|забывать|Verb|
+verhalten|вести себя|Verb|
+verhindern|предотвращать|Verb|
+verkaufen|продавать|Verb|
+verlangen|требовать|Verb|
+verlassen|покидать|Verb|
+verlängern|продлевать|Verb|
+verletzen|травмировать|Verb|
+verlieren|терять|Verb|
+vermieten|сдавать в аренду|Verb|
+verpassen|пропускать|Verb|
+verraten|выдавать тайну|Verb|
+verreisen|уезжать в поездку|Verb|
+versäumen|пропускать|Verb|
+verschreiben|выписывать рецепт|Verb|
+versichern|страховать;уверять|Verb|
+versprechen|обещать|Verb|
+verstehen|понимать|Verb|
+versuchen|пытаться|Verb|
+verteilen|распределять|Verb|
+vertrauen|доверять|Verb|
+vertreten|представлять;замещать|Verb|
+verursachen|вызывать|Verb|
+verwalten|управлять|Verb|
+verwenden|использовать|Verb|
+verzeihen|прощать|Verb|
+vorbereiten|подготавливать|Verb|
+vorhaben|намереваться|Verb|
+vorkommen|встречаться;случаться|Verb|
+vorlesen|читать вслух|Verb|
+vorschlagen|предлагать|Verb|
+vorstellen|представлять|Verb|
+wachsen|расти|Verb|
+wählen|выбирать|Verb|
+warnen|предупреждать|Verb|
+warten|ждать|Verb|
+waschen|мыть|Verb|
+wechseln|менять|Verb|
+wecken|будить|Verb|
+weinen|плакать|Verb|
+weitergeben|передавать дальше|Verb|
+werden|становиться|Verb|
+werfen|бросать|Verb|
+wiederholen|повторять|Verb|
+wissen|знать|Verb|
+wohnen|проживать|Verb|
+wollen|хотеть|Verb|
+wünschen|желать|Verb|
+zahlen|платить|Verb|
+zählen|считать|Verb|
+zeigen|показывать|Verb|
+ziehen|тянуть|Verb|
+zuhören|слушать|Verb|
+zunehmen|увеличиваться;набирать вес|Verb|
+zurückgeben|возвращать|Verb|
+zurückkommen|возвращаться|Verb|
+zusagen|соглашаться;подтверждать|Verb|
+zuschauen|наблюдать|Verb|
+zustimmen|соглашаться|Verb|
+zweifeln|сомневаться|Verb|
+die Abfahrt|отправление|Nomen|
+die Abgabe|сдача|Nomen|
+der Abfall|отходы|Nomen|
+der Abflug|вылет|Nomen|
+die Abholung|получение;вывоз|Nomen|
+die Abmeldung|снятие с регистрации|Nomen|
+die Abrechnung|расчёт|Nomen|
+der Abschluss|окончание;диплом|Nomen|
+der Abschnitt|раздел|Nomen|
+der Absender|отправитель|Nomen|
+der Abstand|расстояние|Nomen|
+die Abteilung|отдел|Nomen|
+die Adresse|адрес|Nomen|
+die Ahnung|представление|Nomen|
+die Akte|дело;папка|Nomen|
+die Aktion|акция|Nomen|
+die Aktivität|деятельность|Nomen|
+der Alltag|повседневность|Nomen|
+das Alter|возраст|Nomen|
+die Alternative|альтернатива|Nomen|
+das Amt|ведомство|Nomen|
+die Änderung|изменение|Nomen|
+der Anfang|начало|Nomen|
+das Angebot|предложение|Nomen|
+die Angabe|сведения|Nomen|
+der Angehörige|родственник|Nomen|
+die Angelegenheit|дело|Nomen|
+die Angst|страх|Nomen|
+die Ankunft|прибытие|Nomen|
+die Anlage|приложение;установка|Nomen|
+die Anleitung|инструкция|Nomen|
+die Anmeldung|регистрация|Nomen|
+die Anrede|обращение|Nomen|
+der Anruf|звонок|Nomen|
+der Anschluss|подключение;стыковка|Nomen|
+die Ansicht|мнение;вид|Nomen|
+der Anspruch|право;претензия|Nomen|
+die Anstellung|трудоустройство|Nomen|
+der Antrag|заявление|Nomen|
+die Antwort|ответ|Nomen|
+die Anzahl|количество|Nomen|
+die Anzeige|объявление;заявление в полицию|Nomen|
+das Apartment|квартира|Nomen|
+die Apotheke|аптека|Nomen|
+das Arbeitsamt|служба занятости|Nomen|
+der Arbeitgeber|работодатель|Nomen|
+der Arbeitnehmer|работник|Nomen|
+die Arbeitslosigkeit|безработица|Nomen|
+der Arbeitsplatz|рабочее место|Nomen|
+die Arbeitszeit|рабочее время|Nomen|
+die Art|вид;способ|Nomen|
+der Artikel|статья;товар|Nomen|
+der Arzt|врач|Nomen|
+die Atmosphäre|атмосфера|Nomen|
+der Aufenthalt|пребывание|Nomen|
+die Aufgabe|задание|Nomen|
+die Aufnahme|приём;запись|Nomen|
+der Auftrag|заказ;поручение|Nomen|
+der Auftritt|выступление|Nomen|
+der Aufzug|лифт|Nomen|
+das Auge|глаз|Nomen|
+die Ausfahrt|выезд|Nomen|
+der Ausflug|экскурсия|Nomen|
+die Ausgabe|расход;выпуск|Nomen|
+der Ausgang|выход|Nomen|
+die Auskunft|справка|Nomen|
+das Ausland|заграница|Nomen|
+der Ausländer|иностранец|Nomen|
+die Ausnahme|исключение|Nomen|
+die Aussicht|вид;перспектива|Nomen|
+die Ausstellung|выставка|Nomen|
+der Ausweis|удостоверение|Nomen|
+die Auswahl|выбор|Nomen|
+das Auto|автомобиль|Nomen|
+die Autobahn|автомагистраль|Nomen|
+der Bahnhof|вокзал|Nomen|
+die Bahn|железная дорога|Nomen|
+der Bahnsteig|платформа|Nomen|
+die Bank|банк;скамейка|Nomen|
+der Bart|борода|Nomen|
+der Bauch|живот|Nomen|
+der Bauer|фермер|Nomen|
+die Baustelle|стройплощадка|Nomen|
+der Bedarf|потребность|Nomen|
+die Bedeutung|значение|Nomen|
+die Bedingung|условие|Nomen|
+die Bedienung|обслуживание|Nomen|
+die Begegnung|встреча|Nomen|
+der Beginn|начало|Nomen|
+die Begründung|обоснование|Nomen|
+die Behörde|ведомство|Nomen|
+die Behandlung|лечение|Nomen|
+die Behinderung|инвалидность;препятствие|Nomen|
+der Beitrag|взнос;вклад|Nomen|
+das Beispiel|пример|Nomen|
+die Bekanntschaft|знакомство|Nomen|
+der Beleg|квитанция;доказательство|Nomen|
+die Beratung|консультация|Nomen|
+der Bereich|область|Nomen|
+der Bericht|отчёт|Nomen|
+der Beruf|профессия|Nomen|
+die Berufsschule|профессиональная школа|Nomen|
+die Bescheinigung|справка|Nomen|
+der Bescheid|официальное решение|Nomen|
+die Beschreibung|описание|Nomen|
+der Besitzer|владелец|Nomen|
+die Bestellung|заказ|Nomen|
+der Besuch|посещение|Nomen|
+der Betrag|сумма|Nomen|
+der Betrieb|предприятие|Nomen|
+die Betreuung|уход;сопровождение|Nomen|
+die Bevölkerung|население|Nomen|
+der Beweis|доказательство|Nomen|
+die Bewegung|движение|Nomen|
+die Bewertung|оценка|Nomen|
+die Beziehung|отношение|Nomen|
+die Bibliothek|библиотека|Nomen|
+das Bild|изображение|Nomen|
+die Bildung|образование|Nomen|
+der Bildschirm|экран|Nomen|
+die Bitte|просьба|Nomen|
+das Blatt|лист|Nomen|
+der Blick|взгляд|Nomen|
+die Blume|цветок|Nomen|
+das Blut|кровь|Nomen|
+der Boden|пол;почва|Nomen|
+der Brief|письмо|Nomen|
+die Briefmarke|почтовая марка|Nomen|
+die Brücke|мост|Nomen|
+das Buch|книга|Nomen|
+die Buchung|бронирование|Nomen|
+das Büro|офис|Nomen|
+der Bürger|гражданин|Nomen|
+die Chance|шанс|Nomen|
+der Chef|начальник|Nomen|
+die Chefin|начальница|Nomen|
+der Computer|компьютер|Nomen|
+die Datei|файл|Nomen|
+die Daten|данные|Nomen|
+das Datum|дата|Nomen|
+die Dauer|продолжительность|Nomen|
+die Decke|одеяло;потолок|Nomen|
+das Denkmal|памятник|Nomen|
+der Dienst|служба|Nomen|
+die Dienstleistung|услуга|Nomen|
+das Ding|вещь|Nomen|
+die Diskussion|дискуссия|Nomen|
+das Dokument|документ|Nomen|
+das Dorf|деревня|Nomen|
+der Druck|давление;печать|Nomen|
+der Drucker|принтер|Nomen|
+der Durchschnitt|среднее значение|Nomen|
+die Dusche|душ|Nomen|
+die Ecke|угол|Nomen|
+die Ehe|брак|Nomen|
+der Eindruck|впечатление|Nomen|
+der Eingang|вход|Nomen|
+die Einheit|единица|Nomen|
+der Einkauf|покупка|Nomen|
+das Einkommen|доход|Nomen|
+die Einladung|приглашение|Nomen|
+die Einnahme|поступление;приём лекарства|Nomen|
+die Einrichtung|учреждение;обстановка|Nomen|
+der Eintritt|вход;вступление|Nomen|
+der Einwohner|житель|Nomen|
+die Eltern|родители|Nomen|
+der Empfang|приём|Nomen|
+die Empfehlung|рекомендация|Nomen|
+das Ende|конец|Nomen|
+die Energie|энергия|Nomen|
+die Entfernung|расстояние|Nomen|
+die Entlassung|увольнение;выписка|Nomen|
+die Entschuldigung|извинение|Nomen|
+die Entwicklung|развитие|Nomen|
+die Erde|земля|Nomen|
+das Ereignis|событие|Nomen|
+der Erfolg|успех|Nomen|
+das Ergebnis|результат|Nomen|
+die Erholung|отдых|Nomen|
+die Erinnerung|воспоминание|Nomen|
+die Erklärung|объяснение|Nomen|
+die Erlaubnis|разрешение|Nomen|
+die Ermäßigung|скидка|Nomen|
+die Ernährung|питание|Nomen|
+die Eröffnung|открытие|Nomen|
+der Ersatz|замена|Nomen|
+der Erwachsene|взрослый|Nomen|
+die Erwartung|ожидание|Nomen|
+die Erziehung|воспитание|Nomen|
+das Essen|еда|Nomen|
+das Fach|предмет;отделение|Nomen|
+die Fähigkeit|способность|Nomen|
+die Fahrkarte|билет|Nomen|
+der Fahrer|водитель|Nomen|
+das Fahrrad|велосипед|Nomen|
+die Fahrt|поездка|Nomen|
+das Fahrzeug|транспортное средство|Nomen|
+der Fall|случай|Nomen|
+die Familie|семья|Nomen|
+die Farbe|цвет|Nomen|
+der Fehler|ошибка|Nomen|
+die Feier|праздник|Nomen|
+der Feiertag|праздничный день|Nomen|
+das Fenster|окно|Nomen|
+die Ferien|каникулы|Nomen|
+das Fest|праздник|Nomen|
+das Fieber|жар|Nomen|
+der Film|фильм|Nomen|
+die Firma|фирма|Nomen|
+die Fläche|площадь|Nomen|
+die Flasche|бутылка|Nomen|
+das Fleisch|мясо|Nomen|
+der Flug|полёт|Nomen|
+der Flughafen|аэропорт|Nomen|
+der Fluss|река|Nomen|
+die Forschung|исследование|Nomen|
+das Formular|бланк|Nomen|
+die Frage|вопрос|Nomen|
+die Freiheit|свобода|Nomen|
+die Freizeit|свободное время|Nomen|
+die Freude|радость|Nomen|
+der Freund|друг|Nomen|
+die Freundschaft|дружба|Nomen|
+der Frieden|мир|Nomen|
+der Friseur|парикмахер|Nomen|
+die Frucht|плод|Nomen|
+das Frühstück|завтрак|Nomen|
+der Führerschein|водительские права|Nomen|
+die Führung|руководство;экскурсия|Nomen|
+die Funktion|функция|Nomen|
+der Fuß|стопа|Nomen|
+der Fußgänger|пешеход|Nomen|
+die Garage|гараж|Nomen|
+der Garten|сад|Nomen|
+das Gas|газ|Nomen|
+der Gast|гость|Nomen|
+das Gebäude|здание|Nomen|
+die Gebühr|сбор|Nomen|
+die Geburt|рождение|Nomen|
+der Geburtstag|день рождения|Nomen|
+der Gedanke|мысль|Nomen|
+die Gefahr|опасность|Nomen|
+das Gefühl|чувство|Nomen|
+die Gegend|местность|Nomen|
+der Gegenstand|предмет|Nomen|
+das Gegenteil|противоположность|Nomen|
+das Gehalt|зарплата|Nomen|
+das Geheimnis|тайна|Nomen|
+das Geld|деньги|Nomen|
+die Gemeinde|община;муниципалитет|Nomen|
+das Gemüse|овощи|Nomen|
+das Gepäck|багаж|Nomen|
+das Gerät|прибор|Nomen|
+das Gericht|суд;блюдо|Nomen|
+das Geschäft|магазин;дело|Nomen|
+die Geschichte|история|Nomen|
+das Geschenk|подарок|Nomen|
+das Gesetz|закон|Nomen|
+das Gesicht|лицо|Nomen|
+das Gespräch|разговор|Nomen|
+die Gesundheit|здоровье|Nomen|
+das Getränk|напиток|Nomen|
+das Gewicht|вес|Nomen|
+der Gewinn|прибыль;выигрыш|Nomen|
+das Gewissen|совесть|Nomen|
+das Gewitter|гроза|Nomen|
+die Grenze|граница|Nomen|
+die Größe|размер|Nomen|
+der Grund|причина;основание|Nomen|
+die Grundlage|основа|Nomen|
+die Gruppe|группа|Nomen|
+die Gültigkeit|срок действия|Nomen|
+das Guthaben|положительный остаток|Nomen|
+das Haar|волос|Nomen|
+die Halle|зал|Nomen|
+die Haltestelle|остановка|Nomen|
+die Hand|рука|Nomen|
+der Handel|торговля|Nomen|
+das Handwerk|ремесло|Nomen|
+das Handy|мобильный телефон|Nomen|
+die Hauptstadt|столица|Nomen|
+das Haus|дом|Nomen|
+der Haushalt|домашнее хозяйство|Nomen|
+die Haut|кожа|Nomen|
+das Heft|тетрадь|Nomen|
+die Heimat|родина|Nomen|
+die Heizung|отопление|Nomen|
+der Hersteller|производитель|Nomen|
+das Herz|сердце|Nomen|
+die Hilfe|помощь|Nomen|
+der Himmel|небо|Nomen|
+der Hinweis|указание;подсказка|Nomen|
+das Hobby|хобби|Nomen|
+die Hochzeit|свадьба|Nomen|
+die Hoffnung|надежда|Nomen|
+die Höhe|высота|Nomen|
+das Holz|дерево;древесина|Nomen|
+der Hunger|голод|Nomen|
+die Idee|идея|Nomen|
+die Industrie|промышленность|Nomen|
+die Information|информация|Nomen|
+der Inhalt|содержание|Nomen|
+die Insel|остров|Nomen|
+das Interesse|интерес|Nomen|
+das Internet|интернет|Nomen|
+die Jacke|куртка|Nomen|
+die Jahreszeit|время года|Nomen|
+der Jugendliche|подросток|Nomen|
+die Jugend|молодёжь|Nomen|
+das Kabel|кабель|Nomen|
+der Kaffee|кофе|Nomen|
+der Kalender|календарь|Nomen|
+die Kamera|камера|Nomen|
+der Kampf|борьба|Nomen|
+die Karte|карта;билет|Nomen|
+die Kasse|касса|Nomen|
+der Keller|подвал|Nomen|
+die Kenntnis|знание|Nomen|
+das Kind|ребёнок|Nomen|
+die Kindheit|детство|Nomen|
+die Kirche|церковь|Nomen|
+die Klasse|класс|Nomen|
+die Kleidung|одежда|Nomen|
+das Klima|климат|Nomen|
+der Knopf|пуговица;кнопка|Nomen|
+der Kollege|коллега|Nomen|
+die Kollegin|коллега-женщина|Nomen|
+der Kontakt|контакт|Nomen|
+das Konto|счёт|Nomen|
+die Kontrolle|проверка|Nomen|
+der Kopf|голова|Nomen|
+der Körper|тело|Nomen|
+die Kosten|расходы|Nomen|
+die Kraft|сила|Nomen|
+das Krankenhaus|больница|Nomen|
+die Krankheit|болезнь|Nomen|
+die Kreuzung|перекрёсток|Nomen|
+der Krieg|война|Nomen|
+die Küche|кухня|Nomen|
+der Kunde|клиент|Nomen|
+die Kundin|клиентка|Nomen|
+die Kündigung|расторжение договора|Nomen|
+die Kunst|искусство|Nomen|
+der Kurs|курс|Nomen|
+das Lager|склад;лагерь|Nomen|
+das Land|страна;сельская местность|Nomen|
+die Landschaft|ландшафт|Nomen|
+die Länge|длина|Nomen|
+der Lärm|шум|Nomen|
+die Laune|настроение|Nomen|
+das Leben|жизнь|Nomen|
+das Lebensmittel|продукт питания|Nomen|
+der Lebenslauf|резюме|Nomen|
+die Lehre|учение;профобучение|Nomen|
+der Lehrer|учитель|Nomen|
+die Leistung|результат;услуга|Nomen|
+die Leitung|руководство;провод|Nomen|
+die Leute|люди|Nomen|
+das Licht|свет|Nomen|
+die Liebe|любовь|Nomen|
+die Lieferung|доставка|Nomen|
+das Lied|песня|Nomen|
+die Linie|линия|Nomen|
+die Liste|список|Nomen|
+der Lohn|заработная плата|Nomen|
+die Lösung|решение|Nomen|
+die Luft|воздух|Nomen|
+die Lust|желание|Nomen|
+die Macht|власть|Nomen|
+das Mädchen|девочка|Nomen|
+die Mahlzeit|приём пищи|Nomen|
+der Mangel|недостаток|Nomen|
+der Markt|рынок|Nomen|
+die Maschine|машина;станок|Nomen|
+die Maßnahme|мера;мероприятие|Nomen|
+das Material|материал|Nomen|
+das Medikament|лекарство|Nomen|
+das Meer|море|Nomen|
+die Meinung|мнение|Nomen|
+die Menge|количество|Nomen|
+der Mensch|человек|Nomen|
+die Messe|выставка;ярмарка|Nomen|
+die Methode|метод|Nomen|
+die Miete|арендная плата|Nomen|
+der Mieter|арендатор|Nomen|
+die Mitte|середина|Nomen|
+das Mitglied|член организации|Nomen|
+das Mittel|средство|Nomen|
+die Mitteilung|сообщение|Nomen|
+das Möbelstück|предмет мебели|Nomen|
+die Möglichkeit|возможность|Nomen|
+der Monat|месяц|Nomen|
+die Mülltonne|мусорный бак|Nomen|
+der Mund|рот|Nomen|
+das Museum|музей|Nomen|
+die Musik|музыка|Nomen|
+der Mut|смелость|Nomen|
+die Mutter|мать|Nomen|
+der Nachbar|сосед|Nomen|
+die Nachricht|сообщение|Nomen|
+der Nachteil|недостаток|Nomen|
+der Nachweis|подтверждение|Nomen|
+die Nähe|близость|Nomen|
+der Name|имя|Nomen|
+die Nase|нос|Nomen|
+die Natur|природа|Nomen|
+der Nebel|туман|Nomen|
+die Nebenkosten|коммунальные расходы|Nomen|
+das Netz|сеть|Nomen|
+die Not|нужда;бедствие|Nomen|
+der Notfall|экстренный случай|Nomen|
+die Note|оценка;нота|Nomen|
+die Nummer|номер|Nomen|
+die Oberfläche|поверхность|Nomen|
+das Obst|фрукты|Nomen|
+die Öffnung|отверстие;открытие|Nomen|
+das Ohr|ухо|Nomen|
+das Öl|масло|Nomen|
+die Ordnung|порядок|Nomen|
+die Organisation|организация|Nomen|
+der Ort|место;населённый пункт|Nomen|
+das Paket|посылка|Nomen|
+das Papier|бумага|Nomen|
+der Parkplatz|парковочное место|Nomen|
+der Partner|партнёр|Nomen|
+der Pass|паспорт|Nomen|
+die Pause|перерыв|Nomen|
+der Plan|план|Nomen|
+der Platz|место;площадь|Nomen|
+die Polizei|полиция|Nomen|
+die Post|почта|Nomen|
+das Praktikum|практика|Nomen|
+der Preis|цена;приз|Nomen|
+das Problem|проблема|Nomen|
+das Produkt|продукт|Nomen|
+das Programm|программа|Nomen|
+das Projekt|проект|Nomen|
+die Prüfung|экзамен|Nomen|
+der Punkt|пункт;точка|Nomen|
+die Qualität|качество|Nomen|
+die Quittung|квитанция|Nomen|
+der Rabatt|скидка|Nomen|
+das Radio|радио|Nomen|
+der Rand|край|Nomen|
+der Rat|совет|Nomen|
+das Rathaus|ратуша|Nomen|
+der Raum|помещение;пространство|Nomen|
+die Rechnung|счёт|Nomen|
+das Recht|право|Nomen|
+die Rede|речь|Nomen|
+die Regel|правило|Nomen|
+die Regierung|правительство|Nomen|
+der Regen|дождь|Nomen|
+die Region|регион|Nomen|
+die Reise|поездка|Nomen|
+die Reparatur|ремонт|Nomen|
+die Reservierung|бронирование|Nomen|
+das Rezept|рецепт|Nomen|
+die Richtung|направление|Nomen|
+das Risiko|риск|Nomen|
+die Rolle|роль|Nomen|
+der Rücken|спина|Nomen|
+die Ruhe|покой|Nomen|
+die Sache|вещь;дело|Nomen|
+der Saft|сок|Nomen|
+der Satz|предложение|Nomen|
+der Schaden|ущерб|Nomen|
+die Schachtel|коробка|Nomen|
+der Schalter|выключатель;окно обслуживания|Nomen|
+der Schatz|сокровище|Nomen|
+die Scheibe|ломтик;стекло|Nomen|
+die Schicht|смена;слой|Nomen|
+das Schiff|корабль|Nomen|
+das Schild|табличка|Nomen|
+der Schlaf|сон|Nomen|
+der Schlüssel|ключ|Nomen|
+der Schluss|конец|Nomen|
+der Schmerz|боль|Nomen|
+der Schnee|снег|Nomen|
+der Schrank|шкаф|Nomen|
+die Schrift|письмо;шрифт|Nomen|
+der Schritt|шаг|Nomen|
+die Schuld|вина|Nomen|
+die Schulden|долги|Nomen|
+die Schule|школа|Nomen|
+der Schutz|защита|Nomen|
+die Schwierigkeit|трудность|Nomen|
+die Seite|сторона;страница|Nomen|
+die Sendung|передача;отправление|Nomen|
+der Service|обслуживание|Nomen|
+die Sicherheit|безопасность|Nomen|
+der Sinn|смысл|Nomen|
+die Situation|ситуация|Nomen|
+der Sitz|сиденье;местонахождение|Nomen|
+die Sitzung|заседание|Nomen|
+die Sorge|забота;беспокойство|Nomen|
+die Sorte|сорт|Nomen|
+die Spannung|напряжение|Nomen|
+der Spaß|удовольствие|Nomen|
+die Speise|блюдо|Nomen|
+der Spiegel|зеркало|Nomen|
+das Spiel|игра|Nomen|
+die Sprache|язык|Nomen|
+die Sprechstunde|приёмные часы|Nomen|
+die Stadt|город|Nomen|
+der Stand|состояние;стенд|Nomen|
+der Standort|местоположение|Nomen|
+die Stärke|сила;сильная сторона|Nomen|
+der Staat|государство|Nomen|
+die Stelle|место;должность|Nomen|
+der Stempel|печать;штамп|Nomen|
+der Stern|звезда|Nomen|
+die Steuer|налог|Nomen|
+die Stimme|голос|Nomen|
+der Stoff|вещество;ткань|Nomen|
+die Straße|улица|Nomen|
+der Streit|ссора|Nomen|
+der Strom|электричество;поток|Nomen|
+die Stunde|час|Nomen|
+das Studium|учёба в вузе|Nomen|
+das Stück|кусок;штука|Nomen|
+die Suche|поиск|Nomen|
+die Summe|сумма|Nomen|
+die Tabelle|таблица|Nomen|
+die Tasche|сумка;карман|Nomen|
+die Taste|клавиша|Nomen|
+die Tatsache|факт|Nomen|
+die Tätigkeit|деятельность|Nomen|
+der Teil|часть|Nomen|
+die Teilnahme|участие|Nomen|
+der Teilnehmer|участник|Nomen|
+das Telefon|телефон|Nomen|
+die Temperatur|температура|Nomen|
+der Termin|назначенная встреча|Nomen|
+der Text|текст|Nomen|
+das Thema|тема|Nomen|
+das Ticket|билет|Nomen|
+das Tier|животное|Nomen|
+der Tipp|совет|Nomen|
+der Titel|название;титул|Nomen|
+der Tod|смерть|Nomen|
+die Toilette|туалет|Nomen|
+die Tradition|традиция|Nomen|
+der Traum|сон;мечта|Nomen|
+die Treppe|лестница|Nomen|
+die Tür|дверь|Nomen|
+die Übung|упражнение|Nomen|
+die Übersetzung|перевод|Nomen|
+die Überweisung|денежный перевод;направление|Nomen|
+die Uhr|часы|Nomen|
+die Umwelt|окружающая среда|Nomen|
+der Umzug|переезд|Nomen|
+der Unfall|несчастный случай|Nomen|
+die Universität|университет|Nomen|
+die Unterlagen|документы|Nomen|
+der Unterschied|различие|Nomen|
+die Unterschrift|подпись|Nomen|
+der Unterricht|занятие|Nomen|
+das Unternehmen|предприятие|Nomen|
+die Untersuchung|обследование|Nomen|
+der Urlaub|отпуск|Nomen|
+der Vater|отец|Nomen|
+die Veranstaltung|мероприятие|Nomen|
+die Verbindung|связь;соединение|Nomen|
+der Verbrauch|расход|Nomen|
+das Verbot|запрет|Nomen|
+der Verein|объединение|Nomen|
+das Verhalten|поведение|Nomen|
+der Verkäufer|продавец|Nomen|
+der Verkehr|движение;транспорт|Nomen|
+die Verletzung|травма|Nomen|
+der Verlust|потеря|Nomen|
+der Vermieter|арендодатель|Nomen|
+die Versammlung|собрание|Nomen|
+das Verständnis|понимание|Nomen|
+der Vertrag|договор|Nomen|
+das Vertrauen|доверие|Nomen|
+der Versuch|попытка|Nomen|
+die Verwaltung|администрация|Nomen|
+das Video|видео|Nomen|
+der Vogel|птица|Nomen|
+die Vorbereitung|подготовка|Nomen|
+der Vorschlag|предложение|Nomen|
+der Vorteil|преимущество|Nomen|
+die Wahl|выбор|Nomen|
+die Wahrheit|правда|Nomen|
+der Wald|лес|Nomen|
+die Wand|стена|Nomen|
+die Ware|товар|Nomen|
+das Wasser|вода|Nomen|
+der Wechsel|смена|Nomen|
+der Weg|путь|Nomen|
+die Weiterbildung|повышение квалификации|Nomen|
+die Welt|мир|Nomen|
+das Werkzeug|инструмент|Nomen|
+der Wert|ценность;значение|Nomen|
+das Wetter|погода|Nomen|
+der Wettbewerb|конкурс;конкуренция|Nomen|
+die Wiederholung|повторение|Nomen|
+der Wille|воля|Nomen|
+der Wind|ветер|Nomen|
+die Wirkung|действие;эффект|Nomen|
+die Wirtschaft|экономика|Nomen|
+das Wissen|знания|Nomen|
+die Woche|неделя|Nomen|
+die Wohnung|квартира|Nomen|
+das Wort|слово|Nomen|
+der Wunsch|желание|Nomen|
+die Zahl|число|Nomen|
+die Zahlung|платёж|Nomen|
+der Zahn|зуб|Nomen|
+das Zeichen|знак|Nomen|
+die Zeit|время|Nomen|
+die Zeitung|газета|Nomen|
+das Ziel|цель|Nomen|
+das Zimmer|комната|Nomen|
+der Zoll|таможня|Nomen|
+der Zug|поезд|Nomen|
+die Zukunft|будущее|Nomen|
+der Zusammenhang|взаимосвязь|Nomen|
+der Zustand|состояние|Nomen|
+die Zustimmung|согласие|Nomen|
+der Zweck|цель;назначение|Nomen|
+der Zweifel|сомнение|Nomen|
+absolut|абсолютный|Adjektiv|
+ähnlich|похожий|Adjektiv|
+aktiv|активный|Adjektiv|
+aktuell|актуальный|Adjektiv|
+allein|один;в одиночестве|Adjektiv|
+allgemein|общий|Adjektiv|
+alt|старый|Adjektiv|
+angenehm|приятный|Adjektiv|
+ängstlich|боязливый|Adjektiv|
+anstrengend|утомительный|Adjektiv|
+ärgerlich|досадный|Adjektiv|
+arm|бедный|Adjektiv|
+aufmerksam|внимательный|Adjektiv|
+aufgeregt|взволнованный|Adjektiv|
+aufwendig|трудоёмкий|Adjektiv|
+ausführlich|подробный|Adjektiv|
+ausgezeichnet|отличный|Adjektiv|
+ausreichend|достаточный|Adjektiv|
+ausländisch|иностранный|Adjektiv|
+automatisch|автоматический|Adjektiv|
+begeistert|восторженный|Adjektiv|
+bekannt|известный|Adjektiv|
+beliebt|популярный|Adjektiv|
+bequem|удобный|Adjektiv|
+bereit|готовый|Adjektiv|
+beruflich|профессиональный|Adjektiv|
+berühmt|знаменитый|Adjektiv|
+beschäftigt|занятый|Adjektiv|
+bescheiden|скромный|Adjektiv|
+besonders|особенно|Adjektiv|
+besser|лучше|Adjektiv|
+bestimmt|определённый|Adjektiv|
+betrunken|пьяный|Adjektiv|
+bewusst|осознанный|Adjektiv|
+billig|дешёвый|Adjektiv|
+bitter|горький|Adjektiv|
+blass|бледный|Adjektiv|
+blind|слепой|Adjektiv|
+blond|светловолосый|Adjektiv|
+böse|злой|Adjektiv|
+breit|широкий|Adjektiv|
+bunt|разноцветный|Adjektiv|
+charakteristisch|характерный|Adjektiv|
+deutlich|отчётливый|Adjektiv|
+dick|толстый|Adjektiv|
+digital|цифровой|Adjektiv|
+direkt|прямой|Adjektiv|
+doppelt|двойной|Adjektiv|
+dreckig|грязный|Adjektiv|
+dringend|срочный|Adjektiv|
+dumm|глупый|Adjektiv|
+dunkel|тёмный|Adjektiv|
+dünn|тонкий|Adjektiv|
+echt|настоящий|Adjektiv|
+ehrlich|честный|Adjektiv|
+eigen|собственный|Adjektiv|
+eilig|срочный|Adjektiv|
+einfach|простой|Adjektiv|
+eindeutig|однозначный|Adjektiv|
+einsam|одинокий|Adjektiv|
+einzeln|отдельный|Adjektiv|
+einzig|единственный|Adjektiv|
+elektrisch|электрический|Adjektiv|
+eng|узкий|Adjektiv|
+entfernt|отдалённый|Adjektiv|
+enttäuscht|разочарованный|Adjektiv|
+entspannt|расслабленный|Adjektiv|
+erfolgreich|успешный|Adjektiv|
+erforderlich|необходимый|Adjektiv|
+ernst|серьёзный|Adjektiv|
+erstaunlich|удивительный|Adjektiv|
+erwachsen|взрослый|Adjektiv|
+falsch|неправильный|Adjektiv|
+faul|ленивый|Adjektiv|
+fein|тонкий;изысканный|Adjektiv|
+fertig|готовый|Adjektiv|
+fest|крепкий;твёрдый|Adjektiv|
+fett|жирный|Adjektiv|
+feucht|влажный|Adjektiv|
+fit|в хорошей форме|Adjektiv|
+flach|плоский|Adjektiv|
+flexibel|гибкий|Adjektiv|
+fleißig|прилежный|Adjektiv|
+flüssig|жидкий;беглый|Adjektiv|
+frei|свободный|Adjektiv|
+freiwillig|добровольный|Adjektiv|
+fremd|чужой|Adjektiv|
+freundlich|дружелюбный|Adjektiv|
+frisch|свежий|Adjektiv|
+froh|радостный|Adjektiv|
+früh|ранний|Adjektiv|
+früher|прежний|Adjektiv|
+fürchterlich|ужасный|Adjektiv|
+geeignet|подходящий|Adjektiv|
+gefährlich|опасный|Adjektiv|
+geduldig|терпеливый|Adjektiv|
+geheim|секретный|Adjektiv|
+gemeinsam|совместный|Adjektiv|
+gemütlich|уютный|Adjektiv|
+genau|точный|Adjektiv|
+gerecht|справедливый|Adjektiv|
+gering|незначительный|Adjektiv|
+gesamt|общий;совокупный|Adjektiv|
+geschickt|умелый|Adjektiv|
+geschlossen|закрытый|Adjektiv|
+gesund|здоровый|Adjektiv|
+gewöhnlich|обычный|Adjektiv|
+gleich|одинаковый|Adjektiv|
+gleichgültig|безразличный|Adjektiv|
+glücklich|счастливый|Adjektiv|
+groß|большой|Adjektiv|
+großzügig|щедрый|Adjektiv|
+gründlich|тщательный|Adjektiv|
+gültig|действительный|Adjektiv|
+günstig|выгодный|Adjektiv|
+gut|хороший|Adjektiv|
+halb|половинный|Adjektiv|
+hart|твёрдый|Adjektiv|
+hässlich|некрасивый|Adjektiv|
+häufig|частый|Adjektiv|
+heftig|сильный;бурный|Adjektiv|
+heiß|горячий|Adjektiv|
+hell|светлый|Adjektiv|
+herzlich|сердечный|Adjektiv|
+hilfreich|полезный|Adjektiv|
+hilfsbereit|готовый помочь|Adjektiv|
+historisch|исторический|Adjektiv|
+hoch|высокий|Adjektiv|
+höflich|вежливый|Adjektiv|
+hungrig|голодный|Adjektiv|
+ideal|идеальный|Adjektiv|
+illegal|незаконный|Adjektiv|
+individuell|индивидуальный|Adjektiv|
+informativ|информативный|Adjektiv|
+interessant|интересный|Adjektiv|
+international|международный|Adjektiv|
+jung|молодой|Adjektiv|
+kalt|холодный|Adjektiv|
+kaputt|сломанный|Adjektiv|
+klar|ясный|Adjektiv|
+klein|маленький|Adjektiv|
+klug|умный|Adjektiv|
+knapp|ограниченный;едва достаточный|Adjektiv|
+komisch|странный;смешной|Adjektiv|
+kompliziert|сложный|Adjektiv|
+konkret|конкретный|Adjektiv|
+kostenlos|бесплатный|Adjektiv|
+krank|больной|Adjektiv|
+kreativ|творческий|Adjektiv|
+kritisch|критический|Adjektiv|
+kurz|короткий|Adjektiv|
+lang|длинный|Adjektiv|
+langsam|медленный|Adjektiv|
+langweilig|скучный|Adjektiv|
+laut|громкий|Adjektiv|
+lebendig|живой|Adjektiv|
+ledig|неженатый;незамужняя|Adjektiv|
+leer|пустой|Adjektiv|
+leicht|лёгкий|Adjektiv|
+leise|тихий|Adjektiv|
+lecker|вкусный|Adjektiv|
+lieb|милый|Adjektiv|
+locker|свободный;непринуждённый|Adjektiv|
+logisch|логичный|Adjektiv|
+lustig|весёлый|Adjektiv|
+mager|худой;нежирный|Adjektiv|
+männlich|мужской|Adjektiv|
+mehrere|несколько|Adjektiv|
+menschlich|человеческий|Adjektiv|
+mild|мягкий|Adjektiv|
+modern|современный|Adjektiv|
+möglich|возможный|Adjektiv|
+müde|уставший|Adjektiv|
+mutig|смелый|Adjektiv|
+nachdenklich|задумчивый|Adjektiv|
+nah|близкий|Adjektiv|
+nass|мокрый|Adjektiv|
+natürlich|естественный|Adjektiv|
+negativ|отрицательный|Adjektiv|
+nervös|нервный|Adjektiv|
+nett|приятный|Adjektiv|
+neu|новый|Adjektiv|
+neugierig|любопытный|Adjektiv|
+neutral|нейтральный|Adjektiv|
+niedrig|низкий|Adjektiv|
+normal|нормальный|Adjektiv|
+nützlich|полезный|Adjektiv|
+öffentlich|общественный|Adjektiv|
+offen|открытый|Adjektiv|
+offiziell|официальный|Adjektiv|
+ordentlich|аккуратный|Adjektiv|
+passend|подходящий|Adjektiv|
+peinlich|неловкий|Adjektiv|
+persönlich|личный|Adjektiv|
+pflichtbewusst|ответственный|Adjektiv|
+politisch|политический|Adjektiv|
+positiv|положительный|Adjektiv|
+praktisch|практичный|Adjektiv|
+preiswert|недорогой|Adjektiv|
+privat|частный|Adjektiv|
+pünktlich|пунктуальный|Adjektiv|
+realistisch|реалистичный|Adjektiv|
+rechtzeitig|своевременный|Adjektiv|
+reich|богатый|Adjektiv|
+reif|зрелый|Adjektiv|
+rein|чистый|Adjektiv|
+richtig|правильный|Adjektiv|
+riesig|огромный|Adjektiv|
+ruhig|спокойный|Adjektiv|
+rund|круглый|Adjektiv|
+satt|сытый|Adjektiv|
+sauber|чистый|Adjektiv|
+sauer|кислый;сердитый|Adjektiv|
+scharf|острый|Adjektiv|
+schief|кривой|Adjektiv|
+schlecht|плохой|Adjektiv|
+schlimm|ужасный|Adjektiv|
+schmal|узкий|Adjektiv|
+schmutzig|грязный|Adjektiv|
+schnell|быстрый|Adjektiv|
+schön|красивый|Adjektiv|
+schrecklich|ужасный|Adjektiv|
+schriftlich|письменный|Adjektiv|
+schüchtern|застенчивый|Adjektiv|
+schuldig|виновный|Adjektiv|
+schwach|слабый|Adjektiv|
+schwer|тяжёлый|Adjektiv|
+schwierig|трудный|Adjektiv|
+selbstständig|самостоятельный|Adjektiv|
+selten|редкий|Adjektiv|
+seltsam|странный|Adjektiv|
+sicher|безопасный;уверенный|Adjektiv|
+sinnvoll|осмысленный|Adjektiv|
+sozial|социальный|Adjektiv|
+spannend|увлекательный|Adjektiv|
+sparsam|экономный|Adjektiv|
+spät|поздний|Adjektiv|
+sportlich|спортивный|Adjektiv|
+stabil|стабильный|Adjektiv|
+stark|сильный|Adjektiv|
+steil|крутой|Adjektiv|
+still|тихий|Adjektiv|
+stolz|гордый|Adjektiv|
+streng|строгий|Adjektiv|
+süß|сладкий|Adjektiv|
+sympathisch|симпатичный|Adjektiv|
+täglich|ежедневный|Adjektiv|
+tatsächlich|фактический|Adjektiv|
+technisch|технический|Adjektiv|
+teuer|дорогой|Adjektiv|
+tief|глубокий|Adjektiv|
+toll|замечательный|Adjektiv|
+tot|мёртвый|Adjektiv|
+traurig|грустный|Adjektiv|
+treu|верный|Adjektiv|
+trocken|сухой|Adjektiv|
+typisch|типичный|Adjektiv|
+überflüssig|лишний|Adjektiv|
+überrascht|удивлённый|Adjektiv|
+unabhängig|независимый|Adjektiv|
+unbekannt|неизвестный|Adjektiv|
+unbedingt|обязательно|Adjektiv|
+unbequem|неудобный|Adjektiv|
+unehrlich|нечестный|Adjektiv|
+ungeduldig|нетерпеливый|Adjektiv|
+ungefähr|приблизительно|Adjektiv|
+unglaublich|невероятный|Adjektiv|
+unglücklich|несчастный|Adjektiv|
+unhöflich|невежливый|Adjektiv|
+unklar|неясный|Adjektiv|
+unmöglich|невозможный|Adjektiv|
+unruhig|беспокойный|Adjektiv|
+unsicher|неуверенный|Adjektiv|
+unterschiedlich|различный|Adjektiv|
+unzufrieden|недовольный|Adjektiv|
+verantwortlich|ответственный|Adjektiv|
+verboten|запрещённый|Adjektiv|
+verheiratet|состоящий в браке|Adjektiv|
+verletzt|травмированный|Adjektiv|
+vernünftig|разумный|Adjektiv|
+verschieden|различный|Adjektiv|
+verspätet|опоздавший|Adjektiv|
+verständlich|понятный|Adjektiv|
+vertraut|знакомый|Adjektiv|
+voll|полный|Adjektiv|
+vollständig|полный;целостный|Adjektiv|
+vorsichtig|осторожный|Adjektiv|
+warm|тёплый|Adjektiv|
+weich|мягкий|Adjektiv|
+weiblich|женский|Adjektiv|
+weit|далёкий;широкий|Adjektiv|
+wertvoll|ценный|Adjektiv|
+wesentlich|существенный|Adjektiv|
+wichtig|важный|Adjektiv|
+wild|дикий|Adjektiv|
+wirksam|действенный|Adjektiv|
+wirklich|действительный|Adjektiv|
+wunderbar|чудесный|Adjektiv|
+zahlreich|многочисленный|Adjektiv|
+zentral|центральный|Adjektiv|
+zufrieden|довольный|Adjektiv|
+zusätzlich|дополнительный|Adjektiv|
+allerdings|однако|Adverb|
+also|итак;следовательно|Adverb|
+andererseits|с другой стороны|Adverb|
+anfangs|поначалу|Adverb|
+anschließend|затем|Adverb|
+ansonsten|в остальном;иначе|Adverb|
+auch|также|Adverb|
+außerdem|кроме того|Adverb|
+bald|скоро|Adverb|
+beinahe|почти|Adverb|
+bereits|уже|Adverb|
+bisher|до сих пор|Adverb|
+dabei|при этом|Adverb|
+dadurch|благодаря этому|Adverb|
+dafür|за это;для этого|Adverb|
+dagegen|против этого|Adverb|
+daher|поэтому|Adverb|
+damals|тогда|Adverb|
+damit|этим;чтобы|Adverb|
+danach|после этого|Adverb|
+daneben|рядом с этим|Adverb|
+dann|затем|Adverb|
+darauf|на это|Adverb|
+daraus|из этого|Adverb|
+darin|в этом|Adverb|
+darüber|об этом|Adverb|
+darum|поэтому;об этом|Adverb|
+davon|от этого|Adverb|
+dazu|к этому|Adverb|
+dazwischen|между этим|Adverb|
+demnach|следовательно|Adverb|
+dennoch|тем не менее|Adverb|
+deshalb|поэтому|Adverb|`;
+const base=raw.split('\n').map((s,i)=>{let [de,ru,type,ex]=s.split('|');return {id:'b'+i,de:de.trim(),ru,type,ex}});let state;try{state=JSON.parse(localStorage.getItem('wortstudio1'))||{}}catch(e){state={}};state={known:[],fav:[],wrong:[],custom:[],...state};let words=[...base,...state.custom],mode='Словарь',index=0,reveal=false,answered=false,choices=[];const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem('wortstudio1',JSON.stringify(state))}catch(e){}}function toggle(k,id){state[k]=state[k].includes(id)?state[k].filter(x=>x!==id):[...state[k],id];save()}function pool(){let q=$('search').value.toLowerCase(),f=$('filter').value;return words.filter(w=>( $('part').value==='all'||w.type===$('part').value)&&(w.de+' '+w.ru).toLowerCase().includes(q)&&(f==='all'||(f==='new'?!state.known.includes(w.id):state[f].includes(w.id)))).sort((a,b)=>a.de.replace(/^(der|die|das) /,'').localeCompare(b.de.replace(/^(der|die|das) /,''),'de'))}function speak(w){if(!window.speechSynthesis){alert('Озвучивание недоступно');return}let u=new SpeechSynthesisUtterance(w.de);u.lang='de-DE';speechSynthesis.cancel();speechSynthesis.speak(u)}function reset(){index=0;reveal=false;answered=false;choices=[];render()}function next(){index++;reveal=false;answered=false;choices=[];render()}function render(){let p=pool();$('count').textContent=words.length+' слов';$('stats').textContent=`Слов: ${words.length} · Выучено: ${state.known.length} · Ошибки: ${state.wrong.length}`;$('progress').max=words.length;$('progress').value=state.known.length;$('nav').innerHTML='';for(let m of ['Карточки','Тест','Ввод перевода','Словарь','Добавить']){let b=document.createElement('button');b.textContent=m;b.className=m===mode?'active':'';b.onclick=()=>{mode=m;reset()};$('nav').append(b)}let panel=$('panel');if(mode==='Добавить'){panel.innerHTML='<h2>Новое слово</h2><form id="add"><p><input required name="de" placeholder="Немецкое слово"></p><p><input required name="ru" placeholder="Перевод (через ;) "></p><p><input name="type" placeholder="Часть речи"></p><p><input name="ex" placeholder="Пример предложения"></p><button class="primary">Сохранить</button></form>';$('add').onsubmit=e=>{e.preventDefault();let w=Object.fromEntries(new FormData(e.target));w.id='c'+Date.now();state.custom.push(w);words.push(w);save();mode='Словарь';reset()};return}if(mode==='Словарь'){panel.innerHTML=`<div class="tablewrap"><table><thead><tr><th>НЕМЕЦКИЙ</th><th>РУССКИЙ</th><th>ЧАСТЬ РЕЧИ</th><th>ДЕЙСТВИЕ</th></tr></thead><tbody>${p.map(w=>`<tr><td><strong>${esc(w.de)}</strong> <button class="audio" data-s="${w.id}" aria-label="Озвучить">◖))</button></td><td class="translation">${esc(w.ru.replaceAll(';',', '))}</td><td><span class="tag">${esc(w.type)}</span></td><td class="rowactions"><button data-d="${w.id}">◎ Подробнее</button><button class="favorite" data-f="${w.id}">${state.fav.includes(w.id)?'✓ Добавлено':'+ Добавить'}</button></td></tr>`).join('')}</tbody></table>${p.length?'':'<p class="empty">Нет подходящих слов</p>'}</div>`;panel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(words.find(w=>w.id===b.dataset.s)));panel.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{toggle('fav',b.dataset.f);render()});panel.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{let w=words.find(w=>w.id===b.dataset.d);$('detailBody').innerHTML=`<span class="tag">${esc(w.type)}</span><h2>${esc(w.de)}</h2><p>${esc(w.ru.replaceAll(';',', '))}</p><hr><small>ПРИМЕР</small><p>${esc(w.ex||'Пример пока не добавлен')}</p><button id="detailSpeak">◖)) Озвучить слово</button>`;$('detailSpeak').onclick=()=>speak(w);$('detail').showModal()});return}if(!p.length){panel.textContent='Нет слов в этой категории.';return}index=(index+p.length)%p.length;let w=p[index];panel.innerHTML=`<div id="study"><small>${index+1} / ${p.length} · ${esc(w.type)}</small><div id="word">${esc(w.de)}</div><button id="audio">🔊 Озвучить</button> <button id="star">${state.fav.includes(w.id)?'★':'☆'}</button><div id="content"></div><p id="feedback"></p><div class="actions" style="justify-content:center"><button id="prev">← Назад</button><button id="next" class="primary">Далее →</button></div></div>`;$('audio').onclick=()=>speak(w);$('star').onclick=()=>{toggle('fav',w.id);render()};$('next').onclick=next;$('prev').onclick=()=>{index--;reveal=false;answered=false;choices=[];render()};let c=$('content');if(mode==='Карточки'){c.innerHTML=reveal?`<h2>${esc(w.ru)}</h2><p>${esc(w.ex)}</p><button id="known" class="primary">Знаю слово</button> <button id="later">Повторить</button>`:'<p><button id="show">Показать перевод</button></p>';if(reveal){$('known').onclick=()=>{if(!state.known.includes(w.id))state.known.push(w.id);state.wrong=state.wrong.filter(x=>x!==w.id);save();next()};$('later').onclick=()=>{if(!state.wrong.includes(w.id))state.wrong.push(w.id);save();next()}}else $('show').onclick=()=>{reveal=true;render()};return}function check(ok){if(answered)return;answered=true;if(ok){state.wrong=state.wrong.filter(x=>x!==w.id)}else if(!state.wrong.includes(w.id))state.wrong.push(w.id);save();$('feedback').className=ok?'good':'bad';$('feedback').textContent=(ok?'Правильно! ':'Правильный ответ: ')+w.ru+(w.ex?' · '+w.ex:'');c.querySelectorAll('button,input').forEach(b=>b.disabled=true)}if(mode==='Тест'){if(!choices.length)choices=[w,...words.filter(x=>x.id!==w.id&&x.ru!==w.ru).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);c.innerHTML='<p>Выбери перевод</p><div id="options"></div>';choices.forEach(x=>{let b=document.createElement('button');b.textContent=x.ru;b.onclick=()=>check(x.id===w.id);$('options').append(b)})}else{c.innerHTML='<p>Введи один из вариантов перевода</p><form id="answer"><input id="translation" required autocomplete="off" placeholder="Перевод"><button>Проверить</button></form>';$('answer').onsubmit=e=>{e.preventDefault();let norm=s=>s.trim().toLowerCase().replace(/ё/g,'е');check(w.ru.split(';').some(x=>norm(x)===norm($('translation').value)))}}}$('part').onchange=reset;$('search').oninput=reset;$('filter').onchange=reset;render();</script></body></html>
